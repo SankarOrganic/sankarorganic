@@ -1,0 +1,1208 @@
+<!DOCTYPE html>
+<html lang="ta">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Shankar Food Grains Shop, Oil and Flour Mill | கீரனூர்</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Tamil:wght@400;500;600;700;800&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --primary: #14532d;
+      --primary-light: #166534;
+      --primary-dark: #052e16;
+      --accent: #d97706;
+      --gold: #f59e0b;
+      --gold-light: #fde68a;
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --radius: 16px;
+      --shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.08), 0 8px 10px -6px rgba(0, 0, 0, 0.04);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Noto Sans Tamil', 'Poppins', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    /* Header & Hero */
+    header {
+      background: linear-gradient(135deg, #052e16 0%, #14532d 55%, #166534 100%);
+      color: #fff;
+      padding: 20px 16px 40px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .topbar {
+      max-width: 1200px;
+      margin: 0 auto 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .lang-toggle {
+      display: inline-flex;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      border-radius: 999px;
+      padding: 4px;
+      backdrop-filter: blur(8px);
+    }
+
+    .lang-btn {
+      border: none;
+      background: transparent;
+      color: #e2e8f0;
+      padding: 6px 16px;
+      border-radius: 999px;
+      font-weight: 600;
+      font-size: 13px;
+      cursor: pointer;
+      transition: all 0.2s;
+      font-family: inherit;
+    }
+
+    .lang-btn.active {
+      background: #f59e0b;
+      color: #052e16;
+      box-shadow: 0 2px 8px rgba(245, 158, 11, 0.4);
+    }
+
+    .top-phones {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .phone-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      color: #fff;
+      text-decoration: none;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      transition: background 0.2s;
+    }
+
+    .phone-chip:hover {
+      background: rgba(245, 158, 11, 0.9);
+      color: #052e16;
+    }
+
+    .hero-content {
+      max-width: 1200px;
+      margin: 0 auto;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+    }
+
+    /* 25 Years Emblem */
+    .emblem-wrap {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      margin-bottom: 4px;
+    }
+
+    .emblem-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .emblem-text {
+      text-align: left;
+      line-height: 1.2;
+    }
+
+    .emblem-text .top-line {
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      color: #fde68a;
+      text-transform: uppercase;
+    }
+
+    .emblem-text .sub-line {
+      font-size: 15px;
+      font-weight: 800;
+      letter-spacing: 1px;
+      color: #ffffff;
+      text-transform: uppercase;
+    }
+
+    h1.shop-title {
+      font-family: 'Poppins', sans-serif;
+      line-height: 1.18;
+      letter-spacing: -0.5px;
+      text-shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
+    }
+
+    h1.shop-title .line1 {
+      display: block;
+      font-size: clamp(26px, 5vw, 48px);
+      font-weight: 800;
+      color: #ffffff;
+      white-space: nowrap;
+    }
+
+    h1.shop-title .line2 {
+      display: block;
+      font-size: clamp(20px, 3.6vw, 34px);
+      font-weight: 700;
+      color: #fde68a;
+      margin-top: 4px;
+    }
+
+    .shop-subtitle-ta {
+      font-size: clamp(14px, 2.2vw, 18px);
+      color: #dcfce7;
+      font-weight: 600;
+    }
+
+    .shop-meta {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+      margin-top: 8px;
+      font-size: 13px;
+      color: #e2e8f0;
+    }
+
+    .meta-pill {
+      background: rgba(0, 0, 0, 0.25);
+      padding: 6px 14px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+    }
+
+    /* Sticky Controls */
+    .controls-bar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      padding: 14px 16px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
+    }
+
+    .controls-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .search-box {
+      position: relative;
+      width: 100%;
+    }
+
+    .search-box input {
+      width: 100%;
+      padding: 12px 18px;
+      border-radius: 12px;
+      border: 1.5px solid var(--border);
+      font-size: 15px;
+      font-family: inherit;
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+      background: #f8fafc;
+    }
+
+    .search-box input:focus {
+      border-color: var(--primary);
+      background: #fff;
+      box-shadow: 0 0 0 3px rgba(20, 83, 45, 0.12);
+    }
+
+    .filter-pills {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+    }
+
+    .filter-btn {
+      white-space: nowrap;
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--text);
+      padding: 7px 16px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+      font-family: inherit;
+    }
+
+    .filter-btn:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .filter-btn.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    /* Main Container */
+    main {
+      max-width: 1200px;
+      margin: 28px auto;
+      padding: 0 16px 60px;
+    }
+
+    .section-heading {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 18px;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .section-heading h2 {
+      font-size: 22px;
+      color: var(--primary-dark);
+      font-weight: 800;
+    }
+
+    .count-badge {
+      background: #dcfce7;
+      color: var(--primary);
+      font-size: 13px;
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: 999px;
+    }
+
+    /* Grid */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 20px;
+    }
+
+    .card {
+      background: var(--card);
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.22s ease, box-shadow 0.22s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 20px 30px -10px rgba(0, 0, 0, 0.12);
+    }
+
+    .card-img-wrap {
+      position: relative;
+      height: 195px;
+      background: linear-gradient(135deg, #ecfdf5 0%, #d1fae5 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .card-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .img-placeholder {
+      text-align: center;
+      padding: 16px;
+      color: var(--primary);
+      font-weight: 700;
+      font-size: 14px;
+    }
+
+    .img-placeholder .file-hint {
+      display: inline-block;
+      margin-top: 6px;
+      font-size: 12px;
+      background: rgba(255, 255, 255, 0.85);
+      padding: 3px 10px;
+      border-radius: 999px;
+      color: var(--primary-dark);
+      border: 1px dashed var(--primary);
+    }
+
+    .upload-photo-btn {
+      position: absolute;
+      bottom: 10px;
+      right: 10px;
+      background: rgba(5, 46, 22, 0.85);
+      color: #fff;
+      border: none;
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: inherit;
+      backdrop-filter: blur(4px);
+      transition: background 0.2s;
+    }
+
+    .upload-photo-btn:hover {
+      background: var(--accent);
+    }
+
+    .cat-tag {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      background: rgba(255, 255, 255, 0.92);
+      color: var(--primary-dark);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+    }
+
+    .card-body {
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      gap: 8px;
+    }
+
+    .card-title {
+      font-size: 17px;
+      font-weight: 800;
+      color: var(--primary-dark);
+    }
+
+    .card-desc {
+      font-size: 13.5px;
+      color: var(--muted);
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      flex: 1;
+    }
+
+    .card-footer {
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .detail-btn {
+      width: 100%;
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      padding: 9px 14px;
+      border-radius: 10px;
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+      transition: background 0.2s;
+    }
+
+    .detail-btn:hover {
+      background: var(--primary-light);
+    }
+
+    /* Oil Comparison Table */
+    .table-section {
+      margin-top: 50px;
+      background: #fff;
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      padding: 24px;
+      box-shadow: var(--shadow);
+    }
+
+    .table-section h2 {
+      font-size: 20px;
+      color: var(--primary-dark);
+      margin-bottom: 14px;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 640px;
+      font-size: 14px;
+    }
+
+    th, td {
+      padding: 12px 14px;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+    }
+
+    th {
+      background: var(--primary);
+      color: #fff;
+      font-weight: 700;
+    }
+
+    tr:nth-child(even) td {
+      background: #f8fafc;
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.65);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 100;
+      padding: 16px;
+      backdrop-filter: blur(4px);
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal {
+      background: #fff;
+      max-width: 640px;
+      width: 100%;
+      max-height: 90vh;
+      overflow-y: auto;
+      border-radius: 20px;
+      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+      position: relative;
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: none;
+      background: rgba(0, 0, 0, 0.65);
+      color: #fff;
+      font-size: 18px;
+      cursor: pointer;
+      z-index: 2;
+    }
+
+    .modal-img-wrap {
+      height: 240px;
+      background: #ecfdf5;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .modal-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .modal-body {
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .modal-body h3 {
+      font-size: 22px;
+      color: var(--primary-dark);
+    }
+
+    .info-block {
+      background: #f8fafc;
+      border-left: 4px solid var(--primary);
+      padding: 12px 14px;
+      border-radius: 8px;
+      font-size: 14px;
+    }
+
+    .info-block strong {
+      display: block;
+      color: var(--primary);
+      margin-bottom: 4px;
+    }
+
+    /* Footer */
+    footer {
+      background: var(--primary-dark);
+      color: #e2e8f0;
+      padding: 36px 16px;
+      text-align: center;
+      font-size: 14px;
+    }
+
+    footer .footer-title {
+      font-size: 18px;
+      font-weight: 800;
+      color: #fde68a;
+      margin-bottom: 6px;
+    }
+
+    footer a {
+      color: #fde68a;
+      text-decoration: none;
+      font-weight: 600;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="topbar">
+      <div class="lang-toggle" role="group" aria-label="Language toggle">
+        <button class="lang-btn active" id="btnTa" onclick="setLang('ta')">தமிழ்</button>
+        <button class="lang-btn" id="btnEn" onclick="setLang('en')">English</button>
+      </div>
+      <div class="top-phones">
+        <a class="phone-chip" href="tel:+919842476707">+91 98424 76707</a>
+        <a class="phone-chip" href="tel:+919842401617">+91 98424 01617</a>
+      </div>
+    </div>
+
+    <div class="hero-content">
+      <!-- 25 Years Golden Emblem + Amazon-style Smile Arrow -->
+      <div class="emblem-wrap">
+        <div class="emblem-row">
+          <svg width="78" height="58" viewBox="0 0 110 80" aria-label="25 Years Golden Emblem">
+            <defs>
+              <linearGradient id="goldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#fef08a" />
+                <stop offset="45%" stop-color="#f59e0b" />
+                <stop offset="100%" stop-color="#b45309" />
+              </linearGradient>
+              <filter id="glow" x="-20%" y="-20%" width="140%" height="140%">
+                <feDropShadow dx="0" dy="3" stdDeviation="3" flood-color="#000" flood-opacity="0.45" />
+              </filter>
+            </defs>
+            <text x="6" y="64" font-family="Poppins, sans-serif" font-size="68" font-weight="900" fill="url(#goldGrad)" filter="url(#glow)">2</text>
+            <text x="48" y="62" font-family="Poppins, sans-serif" font-size="54" font-weight="800" fill="url(#goldGrad)" filter="url(#glow)">5</text>
+            <path d="M90 12 L92 18 L98 20 L92 22 L90 28 L88 22 L82 20 L88 18 Z" fill="#fef08a" />
+          </svg>
+          <div class="emblem-text">
+            <div class="top-line" id="emblemTop">Since Quality Tradition of</div>
+            <div class="sub-line" id="emblemSub">25 Years</div>
+          </div>
+        </div>
+        <!-- Smile Arrow -->
+        <svg width="240" height="22" viewBox="0 0 240 22" style="margin-top:-2px;">
+          <path d="M18 4 Q120 26 218 6" stroke="#f59e0b" stroke-width="3.5" fill="none" stroke-linecap="round" />
+          <path d="M210 2 L222 5 L215 15" stroke="#f59e0b" stroke-width="3.5" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+      </div>
+
+      <h1 class="shop-title">
+        <span class="line1">Shankar Food Grains</span>
+        <span class="line2">Oil and Flour Mill</span>
+      </h1>
+      <div class="shop-subtitle-ta" id="shopSubTa">சங்கர் ஃபுட் கிரைன்ஸ் ஷாப், ஆயில் & மாவு மில்</div>
+
+      <div class="shop-meta">
+        <span class="meta-pill" id="metaAddress">கீரனூர், புதுக்கோட்டை மாவட்டம் - 622502, இந்தியா</span>
+        <span class="meta-pill" id="metaHours">காலை 09:00 AM - மாலை 06:00 PM</span>
+      </div>
+    </div>
+  </header>
+
+  <div class="controls-bar">
+    <div class="controls-inner">
+      <div class="search-box">
+        <input type="text" id="searchInput" placeholder="தானியம், பருப்பு, எண்ணெய் வித்துக்கள் தேடவும்..." oninput="renderProducts()" />
+      </div>
+      <div class="filter-pills" id="filterPills"></div>
+    </div>
+  </div>
+
+  <main>
+    <div class="section-heading">
+      <h2 id="catalogHeading">எங்கள் தானியங்கள் மற்றும் எண்ணெய் வித்துக்கள்</h2>
+      <span class="count-badge" id="countBadge">24 பொருட்கள்</span>
+    </div>
+
+    <div class="grid" id="productGrid"></div>
+
+    <section class="table-section">
+      <h2 id="oilTableHeading">மரச்செக்கு எண்ணெய் மற்றும் கால்நடைப் புண்ணாக்கு ஒப்பீடு</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th id="thSeed">எண்ணெய் வித்து</th>
+              <th id="thOil">எண்ணெய்</th>
+              <th id="thCake">புண்ணாக்கு (கால்நடைத் தீவனம்)</th>
+              <th id="thUse">முக்கியப் பயன்</th>
+            </tr>
+          </thead>
+          <tbody id="oilTableBody"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-title">Shankar Food Grains Shop, Oil and Flour Mill</div>
+    <p id="footerAddress">கீரனூர், புதுக்கோட்டை மாவட்டம் - 622502, இந்தியா</p>
+    <p style="margin:6px 0;">
+      <a href="tel:+919842476707">+91 98424 76707</a> &nbsp;|&nbsp;
+      <a href="tel:+919842401617">+91 98424 01617</a>
+    </p>
+    <p id="footerHours">திறந்திருக்கும் நேரம்: காலை 09:00 AM - மாலை 06:00 PM</p>
+    <p style="margin-top:12px; font-size:12.5px; color:#94a3b8;">© 2027 Shankar Food Grains Shop, Oil and Flour Mill. All rights reserved.</p>
+  </footer>
+
+  <!-- Modal -->
+  <div class="modal-backdrop" id="modalBackdrop" onclick="closeModalOnBackdrop(event)">
+    <div class="modal">
+      <button class="modal-close" onclick="closeModal()">&times;</button>
+      <div class="modal-img-wrap" id="modalImgWrap"></div>
+      <div class="modal-body" id="modalBody"></div>
+    </div>
+  </div>
+
+  <!-- Hidden file input for local photo upload preview -->
+  <input type="file" id="hiddenFileInput" accept="image/*" style="display:none;" onchange="handleFileSelect(event)" />
+
+  <script>
+    let currentLang = 'ta';
+    let currentCategory = 'all';
+    let uploadTargetId = null;
+    const customImages = JSON.parse(localStorage.getItem('shankar_custom_images') || '{}');
+
+    const categories = [
+      { id: 'all', ta: 'அனைத்தும்', en: 'All' },
+      { id: 'pulses', ta: 'பருப்பு வகைகள்', en: 'Pulses & Dal' },
+      { id: 'oilseeds', ta: 'எண்ணெய் வித்துக்கள்', en: 'Oil Seeds' },
+      { id: 'rice', ta: 'பாரம்பரிய அரிசி', en: 'Traditional Rice' },
+      { id: 'millets', ta: 'சிறுதானியங்கள்', en: 'Millets & Grains' }
+    ];
+
+    const products = [
+      {
+        id: 1, cat: 'pulses',
+        name_ta: 'கருப்பு உளுந்து', name_en: 'Black Urad Dal',
+        benefits_ta: 'எலும்பு மற்றும் தசை வலிமையை அதிகரிக்கும்; பெண்களுக்கும் குழந்தைகளுக்கும் மிகச் சிறந்தது.',
+        benefits_en: 'Strengthens bones and muscles; rich in plant protein and calcium.',
+        usage_ta: 'இட்லி, தோசை மாவு, உளுந்து கஞ்சி, உளுந்து வடை.',
+        usage_en: 'Idli/dosa batter, urad dal porridge, and vada.',
+        nutrition: 'புரதம்: 25g | நார்ச்சத்து: 18g | இரும்பு: 7.5mg (100g)',
+        byproduct_ta: 'உளுந்து பொட்டு கால்நடைத் தீவனமாகப் பயன்படும்.',
+        byproduct_en: 'Husk is nutritious cattle feed.'
+      },
+      {
+        id: 2, cat: 'pulses',
+        name_ta: 'துவரை', name_en: 'Toor Dal (Pigeon Pea)',
+        benefits_ta: 'நாள்தோறும் ஆற்றலையும் புரதச்சத்தையும் வழங்கும்; செரிமானத்திற்கு எளிதானது.',
+        benefits_en: 'Provides daily protein, energy, and folic acid.',
+        usage_ta: 'சாம்பார், பருப்பு ரசம், கூட்டு.',
+        usage_en: 'Sambar, dal rasam, and kootu.',
+        nutrition: 'புரதம்: 22g | கார்போஹைட்ரேட்: 62g | நார்ச்சத்து: 15g (100g)',
+        byproduct_ta: 'துவரைத் தூள் மற்றும் உமி ஆடு/மாடுகளுக்குச் சிறந்த தீவனம்.',
+        byproduct_en: 'Bran and husk used as cattle fodder.'
+      },
+      {
+        id: 3, cat: 'pulses',
+        name_ta: 'பாசிப்பயறு (பச்சைப்பயறு)', name_en: 'Green Gram (Moong)',
+        benefits_ta: 'உடல் சூட்டைத் தணிக்கும்; எளிதில் செரிமானமாகும் புரத உணவு.',
+        benefits_en: 'Cooling for the body, light to digest, great for sprouts.',
+        usage_ta: 'முளைகட்டிய பயறு, பொங்கல், பாயாசம், பாசிப்பருப்பு சாம்பார்.',
+        usage_en: 'Sprouts, pongal, payasam, and light dal.',
+        nutrition: 'புரதம்: 24g | நார்ச்சத்து: 16g | பொட்டாசியம்: 1246mg (100g)',
+        byproduct_ta: 'பயறு பொட்டு கால்நடைகளுக்குப் பால் பெருக்க உதவும்.',
+        byproduct_en: 'Chaff helps improve dairy cattle nutrition.'
+      },
+      {
+        id: 4, cat: 'pulses',
+        name_ta: 'வெள்ளை கொண்டைக்கடலை', name_en: 'White Chickpeas (Kabuli Chana)',
+        benefits_ta: 'இரத்த சர்க்கரை அளவைச் சமநிலைப்படுத்தும்; நீண்ட நேரம் பசி தாங்கும்.',
+        benefits_en: 'Supports steady blood sugar and long-lasting satiety.',
+        usage_ta: 'சுண்டல், சென்னா மசாலா, குருமா.',
+        usage_en: 'Sundal, chana masala, and kurma.',
+        nutrition: 'புரதம்: 19g | நார்ச்சத்து: 17g | இரும்பு: 6.2mg (100g)',
+        byproduct_ta: 'மாவு அரைக்கும்போது வரும் தவிடு கால்நடைகளுக்குப் பயன்படும்.',
+        byproduct_en: 'Bran from milling is used as animal feed.'
+      },
+      {
+        id: 5, cat: 'pulses',
+        name_ta: 'கருப்பு கொண்டைக்கடலை', name_en: 'Black Chickpeas (Kala Chana)',
+        benefits_ta: 'இரும்புச்சத்து மற்றும் நார்ச்சத்து அதிகம்; உடல் சோர்வை நீக்கும்.',
+        benefits_en: 'High in iron and fiber; fights fatigue.',
+        usage_ta: 'சுண்டல், கடலை கறி, முளைகட்டிய சாலட்.',
+        usage_en: 'Sundal, kadala curry, and sprouted salads.',
+        nutrition: 'புரதம்: 20g | நார்ச்சத்து: 17g | இரும்பு: 6.8mg (100g)',
+        byproduct_ta: 'பொட்டு மற்றும் உடைத்த குருணை கால்நடைத் தீவனம்.',
+        byproduct_en: 'Husk and broken pieces fed to cattle.'
+      },
+      {
+        id: 6, cat: 'pulses',
+        name_ta: 'கொள்ளு', name_en: 'Horse Gram',
+        benefits_ta: 'உடல் எடையைக் குறைக்க உதவும்; சளி, இருமல் மற்றும் மூட்டுவலிக்கு நல்லது.',
+        benefits_en: 'Aids weight management and boosts warmth & metabolism.',
+        usage_ta: 'கொள்ளு ரசம், கொள்ளு துவையல், கொள்ளு சுண்டல்.',
+        usage_en: 'Horse gram rasam, chutney, and sundal.',
+        nutrition: 'புரதம்: 22g | இரும்பு: 6.7mg | கால்சியம்: 287mg (100g)',
+        byproduct_ta: 'கொள்ளு ஊறவைத்த நீர் மற்றும் உமி கால்நடைகளுக்குச் சிறந்த சத்து.',
+        byproduct_en: 'Traditionally valued as high-energy livestock feed.'
+      },
+      {
+        id: 7, cat: 'pulses',
+        name_ta: 'மொச்சைப் பயறு', name_en: 'Field Beans (Mochai)',
+        benefits_ta: 'நரம்பு மண்டல ஆரோக்கியத்திற்கும் இதய நலத்திற்கும் உதவும்.',
+        benefits_en: 'Supports nerve health and provides rich fiber.',
+        usage_ta: 'மொச்சைக் குழம்பு, கூட்டு, வறுத்த மொச்சை.',
+        usage_en: 'Mochai kuzhambu, curries, and roasted snacks.',
+        nutrition: 'புரதம்: 23g | நார்ச்சத்து: 20g | மெக்னீசியம்: 180mg (100g)',
+        byproduct_ta: 'உமி மற்றும் தோல் கால்நடைத் தீவனமாகும்.',
+        byproduct_en: 'Shells and husks used as fodder.'
+      },
+      {
+        id: 8, cat: 'pulses',
+        name_ta: 'சிவப்பு கொண்டைக்கடலை', name_en: 'Brown/Red Gram Chickpea',
+        benefits_ta: 'தசை வளர்ச்சிக்கும் நோய் எதிர்ப்பு சக்திக்கும் மிகச் சிறந்தது.',
+        benefits_en: 'Great for muscle repair and immune support.',
+        usage_ta: 'சுண்டல், குழம்பு, வறுத்த ஸ்நாக்ஸ்.',
+        usage_en: 'Sundal, gravy, and roasted snacks.',
+        nutrition: 'புரதம்: 20g | நார்ச்சத்து: 16g | துத்தநாகம்: 3.4mg (100g)',
+        byproduct_ta: 'மாவு தவிடு கால்நடைகளுக்குப் பயன்படும்.',
+        byproduct_en: 'Milling bran feeds cattle.'
+      },
+      {
+        id: 9, cat: 'oilseeds',
+        name_ta: 'எள்ளு & நல்லெண்ணெய்', name_en: 'Sesame Seeds & Gingelly Oil',
+        benefits_ta: 'கால்சியம் மற்றும் ஆன்டி-ஆக்ஸிடன்ட்கள் நிறைந்தது; இதயம், மூட்டு மற்றும் சருமத்திற்கு நல்லது.',
+        benefits_en: 'Rich in calcium and antioxidants; supports heart, joints, and skin.',
+        usage_ta: 'சமையல் நல்லெண்ணெய், எள்ளுருண்டை, எள்ளுப் பொடி.',
+        usage_en: 'Cooking oil, sesame balls, and podi.',
+        nutrition: 'கொழுப்பு: 50g | புரதம்: 18g | கால்சியம்: 975mg (100g)',
+        byproduct_ta: 'எள்ளுப் புண்ணாக்கு கால்நடைகளுக்கு மிகச் சிறந்த புரதத் தீவனம்.',
+        byproduct_en: 'Sesame oil cake is premium protein cattle feed.'
+      },
+      {
+        id: 10, cat: 'oilseeds',
+        name_ta: 'தேங்காய் கொப்பரை & எண்ணெய்', name_en: 'Copra & Coconut Oil',
+        benefits_ta: 'உடனடி ஆற்றல் தரும் ஆரோக்கியமான கொழுப்புகள்; சமையல் மற்றும் கூந்தல் பராமரிப்புக்கு உகந்தது.',
+        benefits_en: 'Healthy medium-chain fats for cooking and hair/skin care.',
+        usage_ta: 'மரச்செக்கு தேங்காய் எண்ணெய், சமையல், தாளிப்பு.',
+        usage_en: 'Cold-pressed coconut oil for cooking and personal care.',
+        nutrition: 'கொழுப்பு: 65g | நார்ச்சத்து: 16g | ஆற்றல்: 660kcal (100g)',
+        byproduct_ta: 'தேங்காய் புண்ணாக்கு பால் கறக்கும் மாடுகளுக்கு மிகவும் நல்லது.',
+        byproduct_en: 'Coconut oil cake boosts dairy cattle health.'
+      },
+      {
+        id: 11, cat: 'oilseeds',
+        name_ta: 'நிலக்கடலை & கடலை எண்ணெய்', name_en: 'Groundnut & Peanut Oil',
+        benefits_ta: 'இதய நலத்திற்கு உகந்த மோனோ-அன்சாச்சுரேட்டட் கொழுப்புகள் மற்றும் புரதம் நிறைந்தது.',
+        benefits_en: 'Heart-friendly fats, vitamin E, and plant protein.',
+        usage_ta: 'மரச்செக்கு கடலை எண்ணெய், சட்னி, கடலை மிட்டாய்.',
+        usage_en: 'Cold-pressed groundnut oil, chutney, and snacks.',
+        nutrition: 'புரதம்: 26g | கொழுப்பு: 49g | ஆற்றல்: 567kcal (100g)',
+        byproduct_ta: 'கடலைப் புண்ணாக்கு கால்நடைகளுக்குப் பால் மற்றும் கொழுப்புச் சத்து தரும்.',
+        byproduct_en: 'Groundnut cake is high-protein livestock feed.'
+      },
+      {
+        id: 12, cat: 'oilseeds',
+        name_ta: 'சூரியகாந்தி விதை & எண்ணெய்', name_en: 'Sunflower Seeds & Oil',
+        benefits_ta: 'வைட்டமின் E நிறைந்தது; லேசான சமையல் எண்ணெய்.',
+        benefits_en: 'High in Vitamin E; light, neutral-flavored cooking oil.',
+        usage_ta: 'பொரியல், வறுவல், சாலட் விதைகள்.',
+        usage_en: 'Daily cooking, frying, and roasted seeds.',
+        nutrition: 'வைட்டமின் E: 35mg | புரதம்: 21g | கொழுப்பு: 51g (100g)',
+        byproduct_ta: 'சூரியகாந்திப் புண்ணாக்கு கால்நடைத் தீவனமாகும்.',
+        byproduct_en: 'Oil cake used in cattle feed mixes.'
+      },
+      {
+        id: 13, cat: 'oilseeds',
+        name_ta: 'ஆமணக்கு & விளக்கெண்ணெய்', name_en: 'Castor Seeds & Castor Oil',
+        benefits_ta: 'பாரம்பரிய முறையில் உடல் குளிர்ச்சி மற்றும் கூந்தல் வளர்ச்சிக்குப் பயன்படும்.',
+        benefits_en: 'Traditionally valued for cooling care, hair, and wellness.',
+        usage_ta: 'மரச்செக்கு விளக்கெண்ணெய் (வெளிப்புறப் பயன்பாடு & பாரம்பரிய மருத்துவம்).',
+        usage_en: 'Cold-pressed castor oil for hair and traditional care.',
+        nutrition: 'ரிஸினோலிக் அமிலம் நிறைந்தது (மரச்செக்கு பிழிதல்).',
+        byproduct_ta: 'ஆமணக்குப் புண்ணாக்கு மிகச் சிறந்த இயற்கை உரம் (விவசாயத்திற்கு மட்டும்).',
+        byproduct_en: 'Castor cake is used strictly as organic fertilizer (not feed).'
+      },
+      {
+        id: 14, cat: 'oilseeds',
+        name_ta: 'ஆளி விதை (Flax Seeds)', name_en: 'Flax Seeds',
+        benefits_ta: 'ஒமேகா-3 கொழுப்பு அமிலம் மற்றும் நார்ச்சத்து நிறைந்தது; இதயம் & கூந்தலுக்குச் சிறந்தது.',
+        benefits_en: 'Rich in Omega-3 fatty acids and fiber for heart & hair.',
+        usage_ta: 'வறுத்துப் பொடி செய்து உணவு, ஸ்மூத்தி, சட்னியில் சேர்க்கலாம்.',
+        usage_en: 'Roasted powder, smoothies, and chutneys.',
+        nutrition: 'ஒமேகா-3: 22g | நார்ச்சத்து: 27g | புரதம்: 18g (100g)',
+        byproduct_ta: 'ஆளி விதை புண்ணாக்கு கால்நடைகளுக்கு நல்ல சத்து.',
+        byproduct_en: 'Oil cake adds omega-rich fiber to livestock feed.'
+      },
+      {
+        id: 15, cat: 'rice',
+        name_ta: 'கருப்பு கவுனி அரிசி', name_en: 'Black Kavuni Rice',
+        benefits_ta: 'ஆன்டி-ஆக்ஸிடன்ட்கள் மிக அதிகம்; சர்க்கரை நோயாளிகளுக்கும் இதய நலத்திற்கும் உகந்தது.',
+        benefits_en: 'Antioxidant-rich heritage rice supporting heart and sugar balance.',
+        usage_ta: 'கவுனி அரிசி கஞ்சி, பாயாசம், பொங்கல்.',
+        usage_en: 'Porridge, sweet pongal, and healthy steamed rice.',
+        nutrition: 'நார்ச்சத்து: 4.9g | இரும்பு: 3.5mg | ஆந்தோசயனின் அதிகம் (100g)',
+        byproduct_ta: 'தவிடு கால்நடைகளுக்குச் சத்தான தீவனம்.',
+        byproduct_en: 'Rice bran used as nutritious cattle feed.'
+      },
+      {
+        id: 16, cat: 'rice',
+        name_ta: 'சிவப்பு அரிசி', name_en: 'Red Rice',
+        benefits_ta: 'குறைந்த கிளைசெமிக் குறியீடு; நீண்ட நேரம் ஆற்றல் தரும்.',
+        benefits_en: 'Low glycemic index; sustains energy levels.',
+        usage_ta: 'சாதம், புட்டு, இடியாப்பம், கஞ்சி.',
+        usage_en: 'Steamed rice, puttu, idiyappam, and kanji.',
+        nutrition: 'நார்ச்சத்து: 4.2g | புரதம்: 8g | இரும்பு: 2.5mg (100g)',
+        byproduct_ta: 'தவிடு கால்நடைகளுக்குப் பயன்படும்.',
+        byproduct_en: 'Bran supports cattle nutrition.'
+      },
+      {
+        id: 17, cat: 'rice',
+        name_ta: 'மாப்பிள்ளை சம்பா அரிசி', name_en: 'Mappillai Samba Rice',
+        benefits_ta: 'உடல் வலிமை, இரத்த ஓட்டம் மற்றும் நரம்பு நலத்திற்குப் பாரம்பரியமாகப் பரிந்துரைக்கப்படும் அரிசி.',
+        benefits_en: 'Traditional rice known for stamina and vitality.',
+        usage_ta: 'சாதம், இட்லி, தோசை, கஞ்சி.',
+        usage_en: 'Steamed rice, idli/dosa, and porridge.',
+        nutrition: 'புரதம்: 8.5g | நார்ச்சத்து: 4.5g | துத்தநாகம் நிறைந்தது (100g)',
+        byproduct_ta: 'தவிடு மற்றும் குருணை கால்நடைகளுக்குப் பயன்படும்.',
+        byproduct_en: 'Bran and broken grains used as feed.'
+      },
+      {
+        id: 18, cat: 'rice',
+        name_ta: 'கைக்குத்தல் / பழுப்பு அரிசி', name_en: 'Hand-Pounded Brown Rice',
+        benefits_ta: 'முழு தானிய நன்மைகள் நிறைந்தது; செரிமானத்திற்கு நல்லது.',
+        benefits_en: 'Retains natural bran layer for fiber and vitamins.',
+        usage_ta: 'தினசரி சாதம், கஞ்சி, பிரியாணி.',
+        usage_en: 'Daily meals, kanji, and pulao.',
+        nutrition: 'நார்ச்சத்து: 3.5g | மெக்னீசியம்: 143mg (100g)',
+        byproduct_ta: 'தவிடு கால்நடைத் தீவனமாகும்.',
+        byproduct_en: 'Bran used for livestock feed.'
+      },
+      {
+        id: 19, cat: 'millets',
+        name_ta: 'கம்பு', name_en: 'Pearl Millet (Kambu)',
+        benefits_ta: 'உடல் சூட்டைக் குறைக்கும்; கோடைகாலத்திற்கும் எலும்பு வலிமைக்கும் மிகச் சிறந்தது.',
+        benefits_en: 'Cooling millet rich in iron and fiber.',
+        usage_ta: 'கம்பங்கூழ், கம்பு தோசை, கம்பு உருண்டை.',
+        usage_en: 'Kambu koozh, dosa, and laddu.',
+        nutrition: 'புரதம்: 11g | நார்ச்சத்து: 11g | இரும்பு: 8mg (100g)',
+        byproduct_ta: 'கம்புத் தவிடு கால்நடைகளுக்கு நல்லது.',
+        byproduct_en: 'Bran used as animal feed.'
+      },
+      {
+        id: 20, cat: 'millets',
+        name_ta: 'கேழ்வரகு (ராகி)', name_en: 'Finger Millet (Ragi)',
+        benefits_ta: 'கால்சியம் சத்து அதிகம்; குழந்தைகள் மற்றும் பெரியவர்களின் எலும்பு ஆரோக்கியத்திற்குச் சிறந்தது.',
+        benefits_en: 'Extremely rich in calcium for strong bones.',
+        usage_ta: 'ராகி களி, கூழ், தோசை, புட்டு, மாவு.',
+        usage_en: 'Ragi kali, malt, dosa, and puttu.',
+        nutrition: 'கால்சியம்: 344mg | நார்ச்சத்து: 11.5g | புரதம்: 7.3g (100g)',
+        byproduct_ta: 'ராகி மாவு தவிடு கால்நடைகளுக்குப் பயன்படும்.',
+        byproduct_en: 'Milling residue used as cattle feed.'
+      },
+      {
+        id: 21, cat: 'millets',
+        name_ta: 'வெள்ளை சோளம்', name_en: 'White Sorghum (Jowar)',
+        benefits_ta: 'குளூட்டன் இல்லாத முழு தானியம்; செரிமானம் மற்றும் எடை கட்டுப்பாட்டிற்கு உதவும்.',
+        benefits_en: 'Gluten-free whole grain supporting digestion.',
+        usage_ta: 'சோள தோசை, சோள ரொட்டி, பொரி.',
+        usage_en: 'Dosa, flatbread (bhakri), and popped grain.',
+        nutrition: 'புரதம்: 10.4g | நார்ச்சத்து: 9.7g (100g)',
+        byproduct_ta: 'சோளத் தவிடு கால்நடைத் தீவனமாகும்.',
+        byproduct_en: 'Bran fed to dairy cattle.'
+      },
+      {
+        id: 22, cat: 'millets',
+        name_ta: 'முத்து சோளம் / மக்காச்சோளம்', name_en: 'Maize / Corn',
+        benefits_ta: 'உடனடி ஆற்றல் மற்றும் நார்ச்சத்து தரும்.',
+        benefits_en: 'Provides quick energy and dietary fiber.',
+        usage_ta: 'மக்காச்சோள மாவு, ரொட்டி, கஞ்சி.',
+        usage_en: 'Cornmeal, flatbreads, and porridge.',
+        nutrition: 'புரதம்: 9.4g | நார்ச்சத்து: 7.3g | ஆற்றல்: 365kcal (100g)',
+        byproduct_ta: 'மக்காச்சோளத் தவிடு மற்றும் குருணை கோழி/மாட்டுத் தீவனமாகும்.',
+        byproduct_en: 'Major ingredient in cattle and poultry feed.'
+      },
+      {
+        id: 23, cat: 'millets',
+        name_ta: 'சாமை / சிறுதானியம்', name_en: 'Little Millet (Samai)',
+        benefits_ta: 'சர்க்கரை நோயாளிகளுக்கு ஏற்ற அரிசி மாற்று; இரும்புச்சத்து அதிகம்.',
+        benefits_en: 'Ideal rice alternative with high iron and fiber.',
+        usage_ta: 'சாமை பொங்கல், கிச்சடி, உப்புமா, சாதம்.',
+        usage_en: 'Pongal, khichdi, upma, and steamed millet.',
+        nutrition: 'இரும்பு: 9.3mg | நார்ச்சத்து: 7.6g | புரதம்: 7.7g (100g)',
+        byproduct_ta: 'உமி மற்றும் தவிடு கால்நடைகளுக்குப் பயன்படும்.',
+        byproduct_en: 'Bran used for livestock feed.'
+      },
+      {
+        id: 24, cat: 'millets',
+        name_ta: 'கோதுமை', name_en: 'Whole Wheat',
+        benefits_ta: 'நார்ச்சத்து மற்றும் வைட்டமின் B நிறைந்தது; தினசரி ஆற்றலுக்கு அடிப்படை உணவு.',
+        benefits_en: 'Staple whole grain rich in fiber and B vitamins.',
+        usage_ta: 'சப்பாத்தி மாவு, கோதுமை தோசை, உப்புமா, ரவை.',
+        usage_en: 'Fresh chakki atta, chapathi, dosa, and rava.',
+        nutrition: 'புரதம்: 12.1g | நார்ச்சத்து: 12.5g (100g)',
+        byproduct_ta: 'கோதுமைத் தவிடு கறவை மாடுகளுக்கு மிகச் சிறந்த தீவனம்.',
+        byproduct_en: 'Wheat bran is classic nutritious cattle feed.'
+      }
+    ];
+
+    const oilTableData = [
+      {
+        seed_ta: 'எள்ளு', seed_en: 'Sesame',
+        oil_ta: 'மரச்செக்கு நல்லெண்ணெய்', oil_en: 'Wood-pressed Gingelly Oil',
+        cake_ta: 'எள்ளுப் புண்ணாக்கு (கால்நடைத் தீவனம்)', cake_en: 'Sesame Oil Cake (Cattle Feed)',
+        use_ta: 'சமையல், இட்லி பொடி, மூட்டு & சரும நலம்', use_en: 'Cooking, podi, joint & skin care'
+      },
+      {
+        seed_ta: 'நிலக்கடலை', seed_en: 'Groundnut',
+        oil_ta: 'மரச்செக்கு கடலை எண்ணெய்', oil_en: 'Wood-pressed Peanut Oil',
+        cake_ta: 'கடலைப் புண்ணாக்கு (உயர் புரதத் தீவனம்)', cake_en: 'Groundnut Cake (High-Protein Feed)',
+        use_ta: 'தினசரி சமையல், தாளிப்பு, வறுவல்', use_en: 'Daily cooking, tempering & frying'
+      },
+      {
+        seed_ta: 'தேங்காய் கொப்பரை', seed_en: 'Copra',
+        oil_ta: 'மரச்செக்கு தேங்காய் எண்ணெய்', oil_en: 'Wood-pressed Coconut Oil',
+        cake_ta: 'தேங்காய் புண்ணாக்கு (பால் பெருக்க)', cake_en: 'Coconut Cake (Dairy Feed)',
+        use_ta: 'சமையல் மற்றும் கூந்தல் பராமரிப்பு', use_en: 'Cooking and hair/skin care'
+      },
+      {
+        seed_ta: 'ஆமணக்கு', seed_en: 'Castor',
+        oil_ta: 'மரச்செக்கு விளக்கெண்ணெய்', oil_en: 'Cold-pressed Castor Oil',
+        cake_ta: 'இயற்கை உரம் (விவசாயத்திற்கு மட்டும்)', cake_en: 'Organic Fertilizer (Not for feed)',
+        use_ta: 'கூந்தல் வளர்ச்சி மற்றும் பாரம்பரியப் பயன்பாடு', use_en: 'Hair care & traditional use'
+      }
+    ];
+
+    function setLang(lang) {
+      currentLang = lang;
+      document.getElementById('btnTa').classList.toggle('active', lang === 'ta');
+      document.getElementById('btnEn').classList.toggle('active', lang === 'en');
+
+      document.getElementById('searchInput').placeholder = lang === 'ta'
+        ? 'தானியம், பருப்பு, எண்ணெய் வித்துக்கள் தேடவும்...'
+        : 'Search grains, pulses, oil seeds, millets...';
+      document.getElementById('metaAddress').textContent = lang === 'ta'
+        ? 'கீரனூர், புதுக்கோட்டை மாவட்டம் - 622502, இந்தியா'
+        : 'Keeranur, Pudukkottai District - 622502, India';
+      document.getElementById('metaHours').textContent = lang === 'ta'
+        ? 'காலை 09:00 AM - மாலை 06:00 PM'
+        : 'Open: 09:00 AM - 06:00 PM';
+      document.getElementById('catalogHeading').textContent = lang === 'ta'
+        ? 'எங்கள் தானியங்கள் மற்றும் எண்ணெய் வித்துக்கள்'
+        : 'Our Grains, Pulses & Oil Seeds';
+      document.getElementById('oilTableHeading').textContent = lang === 'ta'
+        ? 'மரச்செக்கு எண்ணெய் மற்றும் கால்நடைப் புண்ணாக்கு ஒப்பீடு'
+        : 'Wood-Pressed Oil & Oil Cake Comparison';
+      document.getElementById('thSeed').textContent = lang === 'ta' ? 'எண்ணெய் வித்து' : 'Oil Seed';
+      document.getElementById('thOil').textContent = lang === 'ta' ? 'எண்ணெய்' : 'Oil';
+      document.getElementById('thCake').textContent = lang === 'ta' ? 'புண்ணாக்கு' : 'Oil Cake (Byproduct)';
+      document.getElementById('thUse').textContent = lang === 'ta' ? 'முக்கியப் பயன்' : 'Primary Use';
+      document.getElementById('footerAddress').textContent = lang === 'ta'
+        ? 'கீரனூர், புதுக்கோட்டை மாவட்டம் - 622502, இந்தியா'
+        : 'Keeranur, Pudukkottai District - 622502, India';
+      document.getElementById('footerHours').textContent = lang === 'ta'
+        ? 'திறந்திருக்கும் நேரம்: காலை 09:00 AM - மாலை 06:00 PM'
+        : 'Business Hours: 09:00 AM - 06:00 PM';
+
+      renderFilters();
+      renderProducts();
+      renderOilTable();
+    }
+
+    function renderFilters() {
+      const wrap = document.getElementById('filterPills');
+      wrap.innerHTML = categories.map(c =>
+        `<button class="filter-btn ${currentCategory === c.id ? 'active' : ''}" onclick="selectCategory('${c.id}')">
+          ${currentLang === 'ta' ? c.ta : c.en}
+        </button>`
+      ).join('');
+    }
+
+    function selectCategory(catId) {
+      currentCategory = catId;
+      renderFilters();
+      renderProducts();
+    }
+
+    function getImgSrc(id) {
+      return customImages[id] || `${id}.jpg`;
+    }
+
+    function renderProducts() {
+      const query = document.getElementById('searchInput').value.trim().toLowerCase();
+      const filtered = products.filter(p => {
+        const matchCat = currentCategory === 'all' || p.cat === currentCategory;
+        const matchText = p.name_ta.toLowerCase().includes(query) ||
+                          p.name_en.toLowerCase().includes(query) ||
+                          p.benefits_ta.toLowerCase().includes(query) ||
+                          p.benefits_en.toLowerCase().includes(query);
+        return matchCat && matchText;
+      });
+
+      document.getElementById('countBadge').textContent =
+        currentLang === 'ta' ? `${filtered.length} பொருட்கள்` : `${filtered.length} Products`;
+
+      const grid = document.getElementById('productGrid');
+      grid.innerHTML = filtered.map(p => {
+        const catObj = categories.find(c => c.id === p.cat);
+        const name = currentLang === 'ta' ? p.name_ta : p.name_en;
+        const desc = currentLang === 'ta' ? p.benefits_ta : p.benefits_en;
+        const btnLabel = currentLang === 'ta' ? 'முழு விவரங்கள்' : 'View Details';
+        const uploadLabel = currentLang === 'ta' ? '+ Photo' : '+ Photo';
+        const imgSrc = getImgSrc(p.id);
+
+        return `
+          <div class="card">
+            <div class="card-img-wrap">
+              <span class="cat-tag">${currentLang === 'ta' ? catObj.ta : catObj.en}</span>
+              <img src="${imgSrc}" alt="${name}" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
+              <div class="img-placeholder" style="display:none;">
+                <div>${name}</div>
+                <span class="file-hint">${p.id}.jpg</span>
+              </div>
+              <button class="upload-photo-btn" onclick="triggerUpload(${p.id}, event)">${uploadLabel}</button>
+            </div>
+            <div class="card-body">
+              <div class="card-title">${name}</div>
+              <p class="card-desc">${desc}</p>
+              <div class="card-footer">
+                <button class="detail-btn" onclick="openModal(${p.id})">${btnLabel}</button>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderOilTable() {
+      const tbody = document.getElementById('oilTableBody');
+      tbody.innerHTML = oilTableData.map(r => `
+        <tr>
+          <td><strong>${currentLang === 'ta' ? r.seed_ta : r.seed_en}</strong></td>
+          <td>${currentLang === 'ta' ? r.oil_ta : r.oil_en}</td>
+          <td>${currentLang === 'ta' ? r.cake_ta : r.cake_en}</td>
+          <td>${currentLang === 'ta' ? r.use_ta : r.use_en}</td>
+        </tr>
+      `).join('');
+    }
+
+    function openModal(id) {
+      const p = products.find(item => item.id === id);
+      if (!p) return;
+      const name = currentLang === 'ta' ? p.name_ta : p.name_en;
+      const imgSrc = getImgSrc(p.id);
+
+      document.getElementById('modalImgWrap').innerHTML = `
+        <img src="${imgSrc}" alt="${name}" onerror="this.style.display='none'; this.parentElement.innerHTML='<div class=img-placeholder>${name}<br><span class=file-hint>${p.id}.jpg</span></div>';" />
+      `;
+
+      document.getElementById('modalBody').innerHTML = `
+        <h3>${name}</h3>
+        <div class="info-block">
+          <strong>${currentLang === 'ta' ? 'ஆரோக்கியப் பயன்கள்' : 'Health Benefits'}</strong>
+          ${currentLang === 'ta' ? p.benefits_ta : p.benefits_en}
+        </div>
+        <div class="info-block">
+          <strong>${currentLang === 'ta' ? 'சமையல் பயன்பாடு' : 'Culinary Usage'}</strong>
+          ${currentLang === 'ta' ? p.usage_ta : p.usage_en}
+        </div>
+        <div class="info-block">
+          <strong>${currentLang === 'ta' ? 'சத்துக்கள் (தோராயமாக)' : 'Nutrition (approx.)'}</strong>
+          ${p.nutrition}
+        </div>
+        <div class="info-block">
+          <strong>${currentLang === 'ta' ? 'துணைப் பொருள் / கால்நடைத் தீவனம்' : 'Byproduct / Cattle Feed'}</strong>
+          ${currentLang === 'ta' ? p.byproduct_ta : p.byproduct_en}
+        </div>
+      `;
+
+      document.getElementById('modalBackdrop').classList.add('open');
+    }
+
+    function closeModal() {
+      document.getElementById('modalBackdrop').classList.remove('open');
+    }
+
+    function closeModalOnBackdrop(e) {
+      if (e.target.id === 'modalBackdrop') closeModal();
+    }
+
+    function triggerUpload(id, event) {
+      event.stopPropagation();
+      uploadTargetId = id;
+      document.getElementById('hiddenFileInput').click();
+    }
+
+    function handleFileSelect(event) {
+      const file = event.target.files[0];
+      if (!file || uploadTargetId === null) return;
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        customImages[uploadTargetId] = e.target.result;
+        try {
+          localStorage.setItem('shankar_custom_images', JSON.stringify(customImages));
+        } catch (err) {
+          // LocalStorage limit fallback: still displays for current session
+        }
+        renderProducts();
+      };
+      reader.readAsDataURL(file);
+      event.target.value = '';
+    }
+
+    // Initialize
+    renderFilters();
+    renderProducts();
+    renderOilTable();
+  </script>
+</body>
+</html>
