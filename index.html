@@ -1,1 +1,435 @@
+<!DOCTYPE html>
+<html lang="ta" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SankarOrganic — Shankar Food Grains Shop, Oil & Flour Mill</title>
+  <meta name="description" content="Shankar Food Grains Shop, Oil and Flour Mill, Keeranur. Fresh grains, cold-pressed oils & flour mill products. Today's market rate on WhatsApp." />
+
+  <meta property="og:title" content="SankarOrganic — Food Grains, Oil & Flour Mill" />
+  <meta property="og:description" content="Grains, black urad, copra & mill-fresh oils at today's market rate on WhatsApp." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://sankarorganic.github.io/" />
+  <meta property="og:image" content="https://sankarorganic.github.io/1.jpg" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Store",
+    "name": "SankarOrganic — Shankar Food Grains Shop, Oil and Flour Mill",
+    "url": "https://sankarorganic.github.io/",
+    "telephone": "+919842476707",
+    "address": {
+      "@type": "PostalAddress",
+      "addressLocality": "Keeranur",
+      "addressRegion": "Tamil Nadu",
+      "addressCountry": "IN"
+    }
+  }
+  </script>
+
+  <style>
+    :root, [data-theme="light"] {
+      --bg: #f4f6f3; --surface: #ffffff; --surface-2: #eef3ef;
+      --text: #162019; --muted: #526258; --border: #dce4de;
+      --accent: #1f6e3a; --accent-text: #ffffff;
+      --badge-bg: #e3f3e8; --badge-text: #16592d;
+      --shadow: 0 10px 30px rgba(15, 23, 18, 0.08);
+    }
+    [data-theme="dark"] {
+      --bg: #0c120f; --surface: #151d18; --surface-2: #1d2821;
+      --text: #eef5f0; --muted: #9eb2a5; --border: #28362d;
+      --accent: #4ec476; --accent-text: #08120c;
+      --badge-bg: #1a3022; --badge-text: #8be4a9;
+      --shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+    }
+    [data-theme="warm"] {
+      --bg: #f6ede0; --surface: #fffaf2; --surface-2: #f4e6d2;
+      --text: #341f12; --muted: #6c503c; --border: #e4d1b8;
+      --accent: #9a5214; --accent-text: #ffffff;
+      --badge-bg: #f7e4ca; --badge-text: #7c3f09;
+      --shadow: 0 10px 28px rgba(78, 43, 14, 0.1);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Noto Sans Tamil", sans-serif;
+      background: var(--bg); color: var(--text);
+      transition: background 0.25s, color 0.25s;
+      line-height: 1.55;
+    }
+
+    header {
+      position: sticky; top: 0; z-index: 60;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 16px;
+      display: flex; flex-wrap: wrap; gap: 10px;
+      justify-content: space-between; align-items: center;
+    }
+    .brand-wrap { display: flex; align-items: center; gap: 10px; }
+    .brand-dot {
+      width: 12px; height: 12px; border-radius: 50%;
+      background: var(--accent); box-shadow: 0 0 0 4px var(--badge-bg);
+    }
+    .brand { font-size: 1.15rem; font-weight: 800; }
+    .nav-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+
+    .container { max-width: 1120px; margin: 0 auto; padding: 18px 16px 120px; }
+
+    .hero {
+      background: linear-gradient(135deg, var(--surface), var(--surface-2));
+      border: 1px solid var(--border); border-radius: 20px;
+      padding: 24px; box-shadow: var(--shadow); margin-bottom: 18px;
+    }
+    .hero h1 { margin: 0 0 8px; font-size: clamp(1.35rem, 3vw, 2rem); }
+    .hero p { margin: 0; color: var(--muted); max-width: 70ch; }
+    .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+    .chip {
+      background: var(--badge-bg); color: var(--badge-text);
+      padding: 5px 12px; border-radius: 999px;
+      font-size: 0.85rem; font-weight: 700;
+    }
+    .hero-cta { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
+
+    input, select, textarea, button, a.btn {
+      font: inherit; border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface); color: var(--text);
+      padding: 10px 14px; text-decoration: none;
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+    }
+    button.primary, a.btn.primary {
+      background: var(--accent); color: var(--accent-text);
+      border: none; font-weight: 700; cursor: pointer;
+    }
+    a.btn.wa { background: #25D366; color: #ffffff; border: none; font-weight: 700; }
+    button { cursor: pointer; }
+
+    .section-title { margin: 26px 0 10px; font-size: 1.2rem; }
+    .controls { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 16px; }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(225px, 1fr));
+      gap: 14px;
+    }
+    .card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 16px; padding: 12px;
+      display: flex; flex-direction: column; gap: 8px;
+      box-shadow: var(--shadow);
+    }
+    .card img {
+      width: 100%; height: 158px; object-fit: cover;
+      border-radius: 12px; background: var(--surface-2);
+    }
+    .muted { color: var(--muted); font-size: 0.86rem; }
+    .row { display: flex; gap: 6px; }
+    .row input, .row select { width: 50%; padding: 8px; }
+
+    .loc-box {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 18px; padding: 18px; box-shadow: var(--shadow);
+      display: grid; gap: 14px;
+    }
+    .map-pin-card {
+      background: var(--surface-2); border: 1px dashed var(--accent);
+      border-radius: 14px; padding: 18px;
+      display: flex; flex-wrap: wrap; justify-content: space-between;
+      align-items: center; gap: 12px;
+    }
+    .pin-badge { font-size: 1.05rem; font-weight: 800; }
+
+    .two-col {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 14px; margin-top: 14px;
+    }
+    details {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 14px; padding: 12px 14px; margin-top: 8px;
+    }
+
+    .cart-bar {
+      position: fixed; left: 0; right: 0; bottom: 0;
+      background: var(--surface); border-top: 1px solid var(--border);
+      padding: 10px 16px; display: flex; flex-wrap: wrap;
+      justify-content: space-between; align-items: center; gap: 10px;
+      z-index: 70;
+    }
+    .wa-float {
+      position: fixed; right: 16px; bottom: 74px;
+      background: #25D366; color: #fff;
+      padding: 12px 16px; border-radius: 999px;
+      text-decoration: none; font-weight: 800;
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.28); z-index: 80;
+    }
+    .toast {
+      position: fixed; left: 50%; bottom: 132px; transform: translateX(-50%);
+      background: var(--text); color: var(--bg);
+      padding: 8px 14px; border-radius: 999px; font-size: 0.88rem;
+      display: none; z-index: 90;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand-wrap">
+      <span class="brand-dot"></span>
+      <span class="brand">SankarOrganic</span>
+    </div>
+    <nav class="nav-actions">
+      <a class="btn" href="#catalog-sec">பொருட்கள்</a>
+      <a class="btn" href="#location-sec">லொகேஷன்</a>
+      <a class="btn" href="#feedback-sec">ஃபீட்பேக்</a>
+      <select id="themeSelect" aria-label="Choose Theme">
+        <option value="light">Organic Light</option>
+        <option value="dark">Dark Mode</option>
+        <option value="warm">Oil Mill Warm</option>
+      </select>
+    </nav>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <h1>Shankar Food Grains Shop, Oil & Flour Mill</h1>
+      <p>கீரனூர் • சுத்தமான தானியங்கள், செக்கு எண்ணெய் மற்றும் மாவு வகைகள். அன்றைய சந்தை விலைப்படி WhatsApp-ல் நேரடியாக ஆர்டர் மற்றும் விசாரணை செய்யலாம்.</p>
+      <div class="chips">
+        <span class="chip">அன்றைய சந்தை விலை (Market Rate)</span>
+        <span class="chip">WhatsApp: 9842476707</span>
+        <span id="refChip" class="chip" style="display:none;"></span>
+      </div>
+      <div class="hero-cta">
+        <a id="heroWa" class="btn wa" href="#" target="_blank" rel="noopener">WhatsApp Enquiry</a>
+        <a class="btn" href="tel:919842476707">Call Now</a>
+        <button id="shareBtn" type="button">Share Link</button>
+      </div>
+    </section>
+
+    <section id="catalog-sec">
+      <h2 class="section-title">பொருட்கள் பட்டியல் (1.jpg – 24.jpg)</h2>
+      <div class="controls">
+        <input id="searchInput" type="search" placeholder="தேடுங்கள் (எ.கா. 1, 15, grain, oil)..." style="flex:1;min-width:210px;" />
+        <select id="catFilter" aria-label="Category Filter">
+          <option value="all">அனைத்தும்</option>
+          <option value="grains">தானியங்கள் (1–10)</option>
+          <option value="oils">எண்ணெய் (11–18)</option>
+          <option value="flour">மாவு / இதரவை (19–24)</option>
+        </select>
+      </div>
+      <div id="catalog" class="grid"></div>
+    </section>
+
+    <section id="location-sec">
+      <h2 class="section-title">லொகேஷன் & Google Maps</h2>
+      <div class="loc-box">
+        <div class="map-pin-card">
+          <div>
+            <div class="pin-badge">📍 Shankar Food Grains Shop, Oil & Flour Mill</div>
+            <div class="muted">Keeranur, Pudukkottai District, Tamil Nadu • Click below to open exact pin in Google Maps</div>
+          </div>
+          <div style="display:flex;flex-wrap:wrap;gap:8px;">
+            <a id="mapsSearchLink" class="btn primary" href="https://maps.app.goo.gl/Mn7qHm88b4GYo8FJ8" target="_blank" rel="noopener">Open in Google Maps</a>
+            <a id="mapsDirLink" class="btn" href="https://maps.app.goo.gl/Mn7qHm88b4GYo8FJ8" target="_blank" rel="noopener">Get Directions</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="feedback-sec" class="two-col">
+      <div class="card" style="padding:18px;">
+        <h2 style="margin:0 0 8px;">Customer Feedback & Enquiry</h2>
+        <form id="feedbackForm" style="display:grid;gap:8px;">
+          <input id="fbName" type="text" placeholder="உங்கள் பெயர் (Name)" required />
+          <input id="fbPhone" type="tel" placeholder="மொபைல் எண் (Optional)" />
+          <input id="fbRef" type="text" placeholder="Referral ID (Optional)" />
+          <select id="fbType">
+            <option value="Feedback">Feedback / கருத்து</option>
+            <option value="Market Rate Enquiry">Today's Market Rate Enquiry</option>
+            <option value="Bulk / Wholesale">Bulk / Bag Enquiry</option>
+          </select>
+          <textarea id="fbMsg" rows="3" placeholder="உங்கள் கருத்து / ஆர்டர் விவரம்" required></textarea>
+          <button class="primary" type="submit">Send on WhatsApp</button>
+        </form>
+      </div>
+
+      <div>
+        <h2 class="section-title" style="margin-top:0;">FAQ</h2>
+        <details open>
+          <summary><strong>விலை எப்படி நிர்ணயிக்கப்படும்?</strong></summary>
+          <p class="muted">எல்லாப் பொருட்களுக்கும் அன்றைய சந்தை விலைப்படி (Market Rate) WhatsApp-ல் உறுதி செய்யப்படும்.</p>
+        </details>
+        <details>
+          <summary><strong>Referral ID எப்படிச் சேர்ப்பது?</strong></summary>
+          <p class="muted">லிங்க்கில் <code>?ref=CODE</code> சேர்த்து அனுப்பலாம் அல்லது ஃபார்மில் உள்ள Referral ID பெட்டியில் டைப் செய்யலாம்.</p>
+        </details>
+        <details>
+          <summary><strong>Theme மாறினால் சேமிக்கப்படுமா?</strong></summary>
+          <p class="muted">ஆம், உங்கள் பிரவுசரில் தானாகச் சேமிக்கப்படும்.</p>
+        </details>
+      </div>
+    </section>
+  </main>
+
+  <div class="cart-bar">
+    <strong id="cartSummary">Bag: 0 items</strong>
+    <div style="display:flex;gap:8px;">
+      <button id="clearBagBtn" type="button" style="display:none;">Clear</button>
+      <button id="sendOrderBtn" class="primary" type="button">Order on WhatsApp</button>
+    </div>
+  </div>
+
+  <a id="floatWa" class="wa-float" href="#" target="_blank" rel="noopener">WhatsApp</a>
+  <div id="toast" class="toast"></div>
+
+  <script>
+    const WA_PHONE = "919842476707";
+    const RATE_NOTE = "As per today's market rate";
+    const MAPS_URL = "https://maps.app.goo.gl/Mn7qHm88b4GYo8FJ8";
+    const waBase = `https://wa.me/${WA_PHONE}`;
+
+    document.getElementById("mapsSearchLink").href = MAPS_URL;
+    document.getElementById("mapsDirLink").href = MAPS_URL;
+
+    const params = new URLSearchParams(window.location.search);
+    const urlRef = (params.get("ref") || "").trim();
+    if (urlRef) localStorage.setItem("so_ref", urlRef);
+    const activeRef = (urlRef || localStorage.getItem("so_ref") || "").trim();
+
+    const refInput = document.getElementById("fbRef");
+    if (activeRef) {
+      refInput.value = activeRef;
+      const refChip = document.getElementById("refChip");
+      refChip.textContent = `Ref: ${activeRef}`;
+      refChip.style.display = "inline-block";
+    }
+
+    function waUrl(text) {
+      return `${waBase}?text=${encodeURIComponent(text)}`;
+    }
+    const greeting = activeRef
+      ? `Vanakkam SankarOrganic (Ref: ${activeRef}), please share today's market rate.`
+      : "Vanakkam SankarOrganic, please share today's market rate.";
+    document.getElementById("heroWa").href = waUrl(greeting);
+    document.getElementById("floatWa").href = waUrl(greeting);
+
+    function showToast(msg) {
+      const t = document.getElementById("toast");
+      t.textContent = msg;
+      t.style.display = "block";
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => { t.style.display = "none"; }, 2200);
+    }
+
+    const themeSelect = document.getElementById("themeSelect");
+    const savedTheme = localStorage.getItem("so_theme") || "light";
+    document.documentElement.setAttribute("data-theme", savedTheme);
+    themeSelect.value = savedTheme;
+    themeSelect.addEventListener("change", () => {
+      document.documentElement.setAttribute("data-theme", themeSelect.value);
+      localStorage.setItem("so_theme", themeSelect.value);
+      showToast(`Theme: ${themeSelect.options[themeSelect.selectedIndex].text}`);
+    });
+
+    document.getElementById("shareBtn").addEventListener("click", async () => {
+      const shareUrl = activeRef
+        ? `https://sankarorganic.github.io/?ref=${encodeURIComponent(activeRef)}`
+        : "https://sankarorganic.github.io/";
+      if (navigator.share) {
+        try { await navigator.share({ title: "SankarOrganic", url: shareUrl }); return; } catch (_) {}
+      }
+      await navigator.clipboard?.writeText(shareUrl);
+      showToast("Link copied!");
+    });
+
+    const items = Array.from({ length: 24 }, (_, i) => {
+      const n = i + 1;
+      const cat = n <= 10 ? "grains" : n <= 18 ? "oils" : "flour";
+      return { id: n, title: `Item #${n}`, cat, img: `${n}.jpg` };
+    });
+
+    const bag = new Map();
+    const catalogEl = document.getElementById("catalog");
+
+    function renderCatalog() {
+      const q = document.getElementById("searchInput").value.trim().toLowerCase();
+      const cat = document.getElementById("catFilter").value;
+      const list = items.filter(it =>
+        (cat === "all" || it.cat === cat) &&
+        (!q || it.title.toLowerCase().includes(q) || String(it.id) === q)
+      );
+      catalogEl.innerHTML = list.map(it => `
+        <article class="card">
+          <img src="${it.img}" alt="${it.title}" loading="lazy" onerror="this.style.display='none'" />
+          <strong>${it.title}</strong>
+          <span class="muted">அன்றைய சந்தை விலைப்படி (Market Rate)</span>
+          <div class="row">
+            <input id="qty-${it.id}" type="number" min="1" value="1" aria-label="Qty" />
+            <select id="unit-${it.id}" aria-label="Unit">
+              <option value="kg">kg</option>
+              <option value="L">L</option>
+              <option value="Bag (30kg)">Bag (30kg)</option>
+            </select>
+          </div>
+          <button class="primary" type="button" onclick="addToBag(${it.id})">Add to Bag</button>
+        </article>
+      `).join("");
+    }
+
+    window.addToBag = function (id) {
+      const qty = Math.max(1, Number(document.getElementById(`qty-${id}`).value || 1));
+      const unit = document.getElementById(`unit-${id}`).value;
+      bag.set(id, { title: `Item #${id}`, qty, unit });
+      updateBagUI();
+      showToast(`Added Item #${id}`);
+    };
+
+    function updateBagUI() {
+      document.getElementById("cartSummary").textContent = `Bag: ${bag.size} items`;
+      document.getElementById("clearBagBtn").style.display = bag.size ? "inline-block" : "none";
+    }
+
+    document.getElementById("clearBagBtn").addEventListener("click", () => {
+      bag.clear();
+      updateBagUI();
+    });
+
+    document.getElementById("sendOrderBtn").addEventListener("click", () => {
+      if (!bag.size) return showToast("முதலில் ஒரு பொருளையாவது Add செய்யவும்.");
+      const refNow = (refInput.value || activeRef || "").trim();
+      const lines = [...bag.values()].map(x => `- ${x.title}: ${x.qty} ${x.unit} (${RATE_NOTE})`);
+      const msg =
+        `SankarOrganic Order Enquiry\n` +
+        (refNow ? `Referral ID: ${refNow}\n` : "") +
+        `${lines.join("\n")}\nPlease share today's market price & availability.`;
+      window.open(waUrl(msg), "_blank", "noopener");
+    });
+
+    document.getElementById("feedbackForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const name = document.getElementById("fbName").value.trim();
+      const phone = document.getElementById("fbPhone").value.trim();
+      const refNow = (refInput.value || activeRef || "").trim();
+      if (refNow) localStorage.setItem("so_ref", refNow);
+      const type = document.getElementById("fbType").value;
+      const msg = document.getElementById("fbMsg").value.trim();
+      const theme = document.documentElement.getAttribute("data-theme");
+      const text =
+        `SankarOrganic ${type}\n` +
+        `Name: ${name}\n` +
+        (phone ? `Phone: ${phone}\n` : "") +
+        (refNow ? `Referral ID: ${refNow}\n` : "") +
+        `Theme: ${theme}\n` +
+        `Message: ${msg}`;
+      window.open(waUrl(text), "_blank", "noopener");
+    });
+
+    document.getElementById("searchInput").addEventListener("input", renderCatalog);
+    document.getElementById("catFilter").addEventListener("change", renderCatalog);
+    renderCatalog();
+  </script>
+</body>
+</html>
 
