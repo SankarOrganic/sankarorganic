@@ -1,382 +1,326 @@
-<!DOCTYPE html>
-<html lang="ta" data-theme="grains">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>SankarOrganic (சங்கர் ஆர்கானிக்) — Shankar Food Grains Shop, Oil & Flour Mill | கீரனூர்</title>
-  <meta name="description" content="SankarOrganic — சங்கர் ஆர்கானிக் & Shankar Food Grains Shop, Keeranur. Rice, Urad, Toor, Coconut Oil, Gingelly / Sesame Oil, Groundnut Oil & Sunflower Oil." />
-  <meta name="keywords" content="SankarOrganic, ShankarOrganic, Organic, Sankar, சங்கர் ஆர்கானிக், Shankar Food Grains Shop, food grains Tamil Nadu, food grains India, health shop, rice, oil, coconut oil, gingelly oil, sesame oil, groundnut oil, sunflower oil, urad, Keeranur, Pudukkottai, Tamil Nadu, India, toor" />
-  <meta name="google-site-verification" content="HS6vkIFMCSUqrK0QdPEU1AEkWU1O0P07L1iy6JhSThg" />
+   <script>
+    (function () {
+      const WA_PHONE = "919842476707";
+      const MAPS_URL = "https://maps.app.goo.gl/Mn7qHm88b4GYo8FJ8";
+      const waUrl = (txt) => `https://wa.me/${WA_PHONE}?text=${encodeURIComponent(txt)}`;
 
-  <meta property="og:title" content="SankarOrganic (சங்கர் ஆர்கானிக்) — Food Grains, Oil & Flour Mill" />
-  <meta property="og:description" content="25+ years trust in Keeranur. Rice, grains, coconut oil, gingelly oil, sesame oil & sunflower oil." />
-  <meta property="og:type" content="website" />
-  <meta property="og:url" content="https://sankarorganic.github.io/" />
-  <meta property="og:image" content="https://sankarorganic.github.io/1.jpg" />
+      const params = new URLSearchParams(window.location.search);
+      const urlRef = (params.get("ref") || "").trim();
+      if (urlRef) localStorage.setItem("so_ref", urlRef);
+      const activeRef = (urlRef || localStorage.getItem("so_ref") || "").trim();
 
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "Store",
-    "name": "SankarOrganic",
-    "alternateName": ["சங்கர் ஆர்கானிக்", "Shankar Food Grains Shop", "Shankar Food Grains Shop, Oil and Flour Mill"],
-    "keywords": "rice, oil, coconut oil, gingelly oil, sesame oil, sunflower oil, food grains Tamil Nadu, food grains India, health shop",
-    "url": "https://sankarorganic.github.io/",
-    "telephone": "919842476707",
-    "address": {
-      "@type": "PostalAddress",
-      "addressLocality": "Keeranur",
-      "addressRegion": "Tamil Nadu",
-      "addressCountry": "IN"
-    }
-  }
+      let currentLang = localStorage.getItem("so_lang") || "ta";
+      let activeTag = "";
+
+      const i18n = {
+        ta: {
+          navCatalog: "பொருட்கள்", navLoc: "லொகேஷன்", navFb: "ஃபீட்பேக்",
+          trustBadge: "★ 25+ வருட நம்பிக்கை • கீரனூர்",
+          openMsg: "● திறந்துள்ளது (9 AM – 9 PM)", closedMsg: "● மூடப்பட்டுள்ளது • WhatsApp ஆர்டர் திறன்",
+          heroDesc: "கீரனூர் • சங்கர் ஆர்கானிக் (SankarOrganic) • Food Grains Tamil Nadu & India • Health Shop • Rice, Oil, Coconut Oil, Gingelly Oil, Sesame Oil & Sunflower Oil.",
+          heroWa: "WhatsApp Enquiry", openMarketBtn: "📊 இன்றைய மார்க்கெட் கமிட்டி விலை", shareBtn: "லிங்க் பகிர்க",
+          stat1: "பாரம்பரிய நம்பிக்கை", stat2: "Health Shop & Grains", stat3: "தமிழ் / English", stat4: "நேரடி WhatsApp",
+          mktTitle: "🏛️ மார்க்கெட் கமிட்டி & கொள்முதல் விலை வழிகாட்டி (TN / India)",
+          mktDesc: "அரிசி, உளுந்து, துவரை, தேங்காய் எண்ணெய், நல்லெண்ணெய் (Gingelly / Sesame), சன்பிளவர் ஆயில் நிலவரத்தை eNAM / Agmarknet வழியாகச் சரிபார்க்கலாம்.",
+          mktOpenBtn: "Rate Guide திறக்க",
+          catSecTitle: "பொருட்கள் பட்டியல் (1.jpg – 24.jpg)",
+          searchPh: "தேடுங்கள் (rice, oil, coconut, sesame, sunflower)...",
+          catAll: "அனைத்தும் (24)", catGrains: "தானியங்கள் & அரிசி (1–10)", catOils: "எண்ணெய் வகைகள் (11–18)", catFlour: "மாவு / இதரவை (19–24)",
+          rateNote: "அன்றைய சந்தை விலைப்படி", addToBag: "Bag-ல் சேர்",
+          locSecTitle: "லொகேஷன் & Google Maps", locSub: "கீரனூர், புதுக்கோட்டை மாவட்டம் • காலை 9:00 – இரவு 9:00",
+          mapsOpenBtn: "Google Maps-ல் திற", mapsDirBtn: "வழி பார்க்க",
+          fbTitle: "வாடிக்கையாளர் கருத்து & விலை விசாரிப்பு",
+          fbName: "உங்கள் பெயர்", fbPhone: "மொபைல் எண் (Optional)", fbRef: "Referral ID (Optional)", fbMsg: "உங்கள் ஆர்டர் / கருத்து விவரம்", fbSubmitBtn: "WhatsApp-ல் அனுப்பு",
+          faq1Q: "விலை எப்படி உறுதி செய்யப்படும்?", faq1A: "சந்தை நிலவரப்படி அன்றைய விலை WhatsApp-ல் உறுதி செய்யப்படும்.",
+          faq2Q: "தமிழ் / English எப்படி மாற்றுவது?", faq2A: "மேலே உள்ள தமிழ் / English பட்டனைத் தட்டி உடனே மொழி மாற்றலாம்.",
+          clearBag: "நீக்கு", sendOrder: "WhatsApp ஆர்டர்",
+          botGreeting: "வணக்கம்! பொருட்கள், மார்க்கெட் விலை, லொகேஷன் அல்லது ஆர்டர் குறித்து கீழே தட்டிக் கேளுங்கள்.",
+          chipRate: "மார்க்கெட் விலை", chipMap: "Google Maps", chipLang: "தமிழ் / English", chipWa: "WhatsApp ஆர்டர்",
+          thItem: "பொருள்", thUnit: "அலகு", thCheck: "சரிபார்ப்பு", closeBtn: "மூடு", modalWa: "WhatsApp-ல் விலை கேட்க",
+          repeatGreeting: (name) => `ஹாய் ${name || "வாடிக்கையாளர்"}, நீங்க ஏற்கனவே இது வாங்கி இருக்கீங்க. இது வேணுமா? இல்ல புதுசா ஆர்டர் பண்றீங்களா?`,
+          repeatSame: "அதே ஆர்டர் வேணும்", repeatNew: "புதுசா ஆர்டர் பண்றேன்",
+          catLabels: { grains: "தானியங்கள் & அரிசி", oils: "எண்ணெய் வகைகள்", flour: "மாவு / அரவை" }
+        },
+        en: {
+          navCatalog: "Products", navLoc: "Location", navFb: "Feedback",
+          trustBadge: "★ 25+ Years Trust • Keeranur",
+          openMsg: "● Open Now (9 AM – 9 PM)", closedMsg: "● Closed • WhatsApp Orders Open",
+          heroDesc: "Keeranur • SankarOrganic & Shankar Food Grains Shop • Food Grains Tamil Nadu & India • Health Shop • Rice, Oil, Coconut Oil, Gingelly Oil, Sesame Oil & Sunflower Oil.",
+          heroWa: "WhatsApp Enquiry", openMarketBtn: "📊 Today's Market Committee Rate", shareBtn: "Share Link",
+          stat1: "Heritage Trust", stat2: "Health Shop & Grains", stat3: "Tamil / English", stat4: "Direct WhatsApp",
+          mktTitle: "🏛️ Market Committee & Procurement Price Guide (TN / India)",
+          mktDesc: "Check Rice, Urad, Toor, Coconut Oil, Gingelly / Sesame Oil & Sunflower Oil reference via eNAM / Agmarknet.",
+          mktOpenBtn: "Open Rate Guide",
+          catSecTitle: "Products Catalog (1.jpg – 24.jpg)",
+          searchPh: "Search (rice, oil, coconut, sesame, sunflower)...",
+          catAll: "All (24)", catGrains: "Grains & Rice (1–10)", catOils: "Oils (1–18)", catFlour: "Flour / Others (19–24)",
+          rateNote: "As per today's market rate", addToBag: "Add to Bag",
+          locSecTitle: "Location & Google Maps", locSub: "Keeranur, Pudukkottai District • 9:00 AM – 9:00 PM",
+          mapsOpenBtn: "Open in Google Maps", mapsDirBtn: "Get Directions",
+          fbTitle: "Customer Feedback & Rate Enquiry",
+          fbName: "Your Name", fbPhone: "Mobile Number (Optional)", fbRef: "Referral ID (Optional)", fbMsg: "Your order / feedback details", fbSubmitBtn: "Send on WhatsApp",
+          faq1Q: "How is the price confirmed?", faq1A: "Final rate is confirmed on WhatsApp based on the day's market price.",
+          faq2Q: "How to switch Tamil / English?", faq2A: "Tap the Tamil / English buttons in the top bar for instant switching.",
+          clearBag: "Clear", sendOrder: "Order on WhatsApp",
+          botGreeting: "Vanakkam! Ask about products, market rates, location, or orders below.",
+          chipRate: "Market Rate", chipMap: "Google Maps", chipLang: "Tamil / English", chipWa: "WhatsApp Order",
+          thItem: "Item", thUnit: "Unit", thCheck: "Verify", closeBtn: "Close", modalWa: "Ask Rate on WhatsApp",
+          repeatGreeting: (name) => `Hi ${name || "Customer"}, you have ordered this before. Want the same order or a new one?`,
+          repeatSame: "Same Order", repeatNew: "New Order",
+          catLabels: { grains: "Grains & Rice", oils: "Oils", flour: "Flour & Mill" }
+        }
+      };
+
+      const productNames = {
+        1: "உளுந்து (Urad)", 2: "துவரை (Toor)", 3: "பொன்னி அரிசி (Ponni Rice)", 4: "பச்சரிசி (Raw Rice)",
+        5: "பாசுமதி அரிசி (Basmati Rice)", 6: "கருப்பு கவுனி அரிசி (Black Rice)", 7: "பாசிப்பயறு (Green Gram)", 8: "கடலை (Bengal Gram)",
+        9: "கேழ்வரகு (Ragi)", 10: "கம்பு (Millet)", 11: "நல்லெண்ணெய் / ஜிஞ்சலி ஆயில் (Gingelly / Sesame Oil)", 12: "கடலை எண்ணெய் (Groundnut Oil)",
+        13: "தேங்காய் எண்ணெய் (Coconut Oil)", 14: "சன்பிளவர் ஆயில் (Sunflower Oil)", 15: "விளக்கெண்ணெய் (Castor Oil)", 16: "வேப்பெண்ணெய் (Neem Oil)",
+        17: "கடுகு எண்ணெய் (Mustard Oil)", 18: "கலப்பு எண்ணெய் (Cooking Oil Blend)", 19: "கோதுமை மாவு (Wheat Flour)", 20: "ராகி மாவு (Ragi Flour)",
+        21: "அரிசி மாவு (Rice Flour)", 22: "சத்து மாவு (Health Mix)", 23: "கடலை மாவு (Besan)", 24: "மசாலா பொடி (Spices)"
+      };
+      const items = Array.from({ length: 24 }, (_, i) => {
+        const n = i + 1;
+        const cat = n <= 10 ? "grains" : n <= 18 ? "oils" : "flour";
+        return { id: n, title: productNames[n], cat, img: `${n}.jpg` };
+      });
+      const bag = new Map();
+
+      const $ = (id) => document.getElementById(id);
+      const showToast = (msg) => {
+        const el = $("toast");
+        if (!el) return;
+        el.textContent = msg; el.style.display = "block";
+        clearTimeout(window.__t); window.__t = setTimeout(() => { el.style.display = "none"; }, 2000);
+      };
+
+      function getLastOrder() {
+        try { return JSON.parse(localStorage.getItem("so_last_order") || "null"); } catch (_) { return null; }
+      }
+      function saveLastOrder(name, orderItems) {
+        const prev = getLastOrder();
+        localStorage.setItem("so_last_order", JSON.stringify({
+          name: (name || (prev && prev.name) || "").trim(),
+          items: orderItems,
+          date: new Date().toISOString()
+        }));
+        renderRepeatBanner();
+      }
+      window.clearCustomerMemory = () => { localStorage.removeItem("so_last_order"); renderRepeatBanner(); showToast("Saved order cleared."); };
+
+      function buildEnquiryText(extraLines = [], customerName = "") {
+        const namePart = customerName ? ` (${customerName})` : "";
+        const header = `வணக்கம்${namePart}, நான் வந்து சங்கர் ஆர்கானிக்கில் ஜாமான் வாங்க விரும்புகிறேன். எனக்கு வந்து இந்த ஜாமா வேணும்.`;
+        const refPart = activeRef ? `\nRef: ${activeRef}` : "";
+        const body = extraLines.length ? `\n${extraLines.join("\n")}` : "";
+        return `${header}${refPart}${body}`;
+      }
+
+      function renderRepeatBanner() {
+        const last = getLastOrder();
+        const banner = $("repeatBanner");
+        if (!banner) return;
+        if (!last || !Array.isArray(last.items) || !last.items.length) { banner.style.display = "none"; return; }
+        const t = i18n[currentLang];
+        $("repeatGreeting").textContent = t.repeatGreeting(last.name);
+        $("repeatItemsText").textContent = last.items.map((x, idx) => `${idx + 1}. ${x.title} - ${x.qty} ${x.unit}`).join(" | ");
+        $("repeatSameBtn").textContent = t.repeatSame;
+        $("repeatNewBtn").textContent = t.repeatNew;
+        banner.style.display = "flex";
+      }
+
+      window.repeatLastOrder = () => {
+        const last = getLastOrder();
+        if (!last || !last.items || !last.items.length) return;
+        bag.clear();
+        last.items.forEach((x) => bag.set(x.id, { ...x }));
+        updateCartUI();
+        const lines = last.items.map((x, idx) => `${idx + 1}. ${x.title} - ${x.qty} ${x.unit}`);
+        const text = `${last.name ? `வணக்கம் (${last.name}), ` : "வணக்கம், "}நான் வந்து சங்கர் ஆர்கானிக்கில் ஏற்கனவே வாங்கிய அதே ஜாமானை மீண்டும் ஆர்டர் செய்கிறேன். எனக்கு வந்து இந்த ஜாமா வேணும்.\n${lines.join("\n")}`;
+        window.open(waUrl(text), "_blank", "noopener");
+      };
+
+      window.startFreshOrder = () => {
+        bag.clear(); updateCartUI();
+        $("catalog-sec")?.scrollIntoView({ behavior: "smooth" });
+        showToast(currentLang === "en" ? "Bag cleared for new order." : "புதிய ஆர்டருக்காக Bag காலி செய்யப்பட்டது.");
+      };
+
+      window.toggleAssistant = (force) => {
+        const panel = $("assistantPanel");
+        if (!panel) return;
+        panel.style.display = typeof force === "boolean" ? (force ? "flex" : "none") : (panel.style.display === "flex" ? "none" : "flex");
+      };
+      $("assistantFab")?.addEventListener("click", () => window.toggleAssistant());
+
+      window.askBot = (key) => {
+        const reply = $("assistantReply");
+        if (!reply) return;
+        if (key === "rate") reply.innerHTML = 'மார்க்கெட் கமிட்டி வழிகாட்டியைத் திறக்க <b>Rate Guide</b> அழுத்தவும் அல்லது <a href="' + waUrl(buildEnquiryText(["இன்றைய மார்க்கெட் விலை விசாரிப்பு"])) + '" target="_blank">WhatsApp</a>-ல் கேட்கவும்.';
+        else if (key === "map") reply.innerHTML = 'கீரனூர் கடை லொகேஷன்: <a href="' + MAPS_URL + '" target="_blank" rel="noopener">Open in Google Maps</a>';
+        else if (key === "lang") { window.setLang(currentLang === "ta" ? "en" : "ta"); reply.textContent = currentLang === "en" ? "Switched to English." : "தமிழுக்கு மாற்றப்பட்டது."; }
+        else reply.innerHTML = 'Bag-ல் சேர்த்து கீழே <b>WhatsApp ஆர்டர்</b> அழுத்தவும் (<a href="' + waUrl(buildEnquiryText()) + '" target="_blank">9842476707</a>).';
+      };
+
+      window.openMarketModal = () => { const m = $("marketModal"); if (m) m.style.display = "grid"; };
+      $("openMarketBtn")?.addEventListener("click", window.openMarketModal);
+
+      $("shareBtn")?.addEventListener("click", async () => {
+        const u = activeRef ? `https://sankarorganic.github.io/?ref=${encodeURIComponent(activeRef)}` : "https://sankarorganic.github.io/";
+        if (navigator.share) { try { await navigator.share({ title: "SankarOrganic", url: u }); return; } catch (_) {} }
+        await navigator.clipboard?.writeText(u);
+        showToast("Link copied!");
+      });
+
+      window.filterByTag = (tag, btnEl) => {
+        activeTag = (tag || "").toLowerCase();
+        document.querySelectorAll(".tag-chip").forEach((b) => b.classList.remove("active"));
+        if (btnEl) btnEl.classList.add("active");
+        if ($("searchInput")) $("searchInput").value = tag || "";
+        renderCatalog();
+      };
+
+      window.openPreview = (id) => {
+        const it = items.find((x) => x.id === id);
+        if (!it) return;
+        const t = i18n[currentLang];
+        $("modalImg").src = it.img;
+        $("modalTitle").textContent = `${it.title} (${t.catLabels[it.cat]})`;
+        $("modalDesc").textContent = `${t.rateNote} • Keeranur`;
+        $("modalWa").href = waUrl(buildEnquiryText([`1. ${it.title} - 1 kg`]));
+        $("previewModal").style.display = "grid";
+      };
+
+      function renderCatalog() {
+        const catalogEl = $("catalog");
+        if (!catalogEl) return;
+        const t = i18n[currentLang];
+        const q = (($("searchInput")?.value || "") || activeTag).trim().toLowerCase();
+        const cat = $("catFilter")?.value || "all";
+        const list = items.filter((it) => {
+          const catOk = cat === "all" || it.cat === cat;
+          const qOk = !q || it.title.toLowerCase().includes(q) || String(it.id) === q ||
+            t.catLabels[it.cat].toLowerCase().includes(q) || "sankarorganic".includes(q) || "health".includes(q);
+          return catOk && qOk;
+        });
+        catalogEl.innerHTML = list.map((it) => `
+          <article class="card">
+            <img src="${it.img}" alt="${it.title}" loading="lazy" onclick="openPreview(${it.id})" onerror="this.style.display='none'" />
+            <div class="card-body">
+              <span class="cat-tag">${t.catLabels[it.cat]}</span>
+              <strong>${it.id}. ${it.title}</strong>
+              <span class="muted">${t.rateNote}</span>
+              <div class="row">
+                <input id="qty-${it.id}" type="number" min="1" value="1" />
+                <select id="unit-${it.id}"><option value="kg">kg</option><option value="L">L</option><option value="Bag (30kg)">Bag (30kg)</option></select>
+              </div>
+              <button class="btn primary" type="button" onclick="addToBag(${it.id})">${t.addToBag}</button>
+            </div>
+          </article>
+        `).join("");
+      }
+
+      function updateCartUI() {
+        if ($("cartSummary")) $("cartSummary").textContent = currentLang === "en" ? `Bag: ${bag.size} items` : `Bag: ${bag.size} பொருட்கள்`;
+        if ($("clearBagBtn")) $("clearBagBtn").style.display = bag.size ? "inline-flex" : "none";
+      }
+
+      window.addToBag = (id) => {
+        const it = items.find((x) => x.id === id);
+        if (!it) return;
+        const qty = Math.max(1, Number($(`qty-${id}`)?.value || 1));
+        const unit = $(`unit-${id}`)?.value || "kg";
+        bag.set(id, { id: it.id, title: it.title, qty, unit });
+        updateCartUI();
+        showToast(`Added: ${it.title} (${qty} ${unit})`);
+      };
+
+      function applyLang() {
+        const t = i18n[currentLang];
+        document.documentElement.lang = currentLang;
+        $("langTaBtn")?.classList.toggle("lang-active", currentLang === "ta");
+        $("langEnBtn")?.classList.toggle("lang-active", currentLang === "en");
+        ["navCatalog","navLoc","navFb","trustBadge","heroDesc","heroWa","openMarketBtn","shareBtn",
+         "stat1","stat2","stat3","stat4","mktTitle","mktDesc","mktOpenBtn","catSecTitle",
+         "locSecTitle","locSub","mapsOpenBtn","mapsDirBtn","fbTitle","fbSubmitBtn",
+         "faq1Q","faq1A","faq2Q","faq2A","chipRate","chipMap","chipLang","chipWa",
+         "thItem","thUnit","thCheck","modalWa"].forEach((id) => { if ($(id) && t[id]) $(id).textContent = t[id]; });
+        if ($("clearBagBtn")) $("clearBagBtn").textContent = t.clearBag;
+        if ($("sendOrderBtn")) $("sendOrderBtn").textContent = t.sendOrder;
+        if ($("modalCloseBtn")) $("modalCloseBtn").textContent = t.closeBtn;
+        if ($("mktCloseBtn")) $("mktCloseBtn").textContent = t.closeBtn;
+        if ($("searchInput")) $("searchInput").placeholder = t.searchPh;
+        if ($("fbName")) $("fbName").placeholder = t.fbName;
+        if ($("fbPhone")) $("fbPhone").placeholder = t.fbPhone;
+        if ($("fbRef")) $("fbRef").placeholder = t.fbRef;
+        if ($("fbMsg")) $("fbMsg").placeholder = t.fbMsg;
+        const cf = $("catFilter");
+        if (cf && cf.options.length >= 4) {
+          cf.options[0].text = t.catAll; cf.options[1].text = t.catGrains; cf.options[2].text = t.catOils; cf.options[3].text = t.catFlour;
+        }
+        const last = getLastOrder();
+        if ($("storeStatus")) { const hr = new Date().getHours(); $("storeStatus").textContent = (hr >= 9 && hr < 21) ? t.openMsg : t.closedMsg; }
+        if ($("assistantReply")) $("assistantReply").textContent = last?.name ? `வணக்கம் ${last.name}! ${t.botGreeting}` : t.botGreeting;
+        if ($("heroWa")) $("heroWa").href = waUrl(buildEnquiryText([], last?.name || ""));
+        if ($("floatWa")) $("floatWa").href = waUrl(buildEnquiryText([], last?.name || ""));
+        if ($("marketWaLink")) $("marketWaLink").href = waUrl(buildEnquiryText(["1. உளுந்து (Urad) - விலை விசாரிப்பு", "2. துவரை (Toor) - விலை விசாரிப்பு"], last?.name || ""));
+        renderRepeatBanner();
+        renderCatalog();
+        updateCartUI();
+      }
+
+      window.setLang = (lang) => {
+        currentLang = lang === "en" ? "en" : "ta";
+        localStorage.setItem("so_lang", currentLang);
+        applyLang();
+        showToast(currentLang === "en" ? "Language: English" : "மொழி: தமிழ்");
+      };
+
+      const themeSelect = $("themeSelect");
+      const savedTheme = localStorage.getItem("so_theme") || "grains";
+      document.documentElement.setAttribute("data-theme", savedTheme);
+      if (themeSelect) {
+        themeSelect.value = savedTheme;
+        themeSelect.addEventListener("change", () => {
+          document.documentElement.setAttribute("data-theme", themeSelect.value);
+          localStorage.setItem("so_theme", themeSelect.value);
+          showToast(`Theme: ${themeSelect.options[themeSelect.selectedIndex].text}`);
+        });
+      }
+
+      if (activeRef && $("fbRef")) {
+        $("fbRef").value = activeRef;
+        if ($("refBanner")) { $("refBanner").textContent = `Ref: ${activeRef}`; $("refBanner").style.display = "inline-flex"; }
+      }
+      const savedOrder = getLastOrder();
+      if (savedOrder?.name && $("fbName")) $("fbName").value = savedOrder.name;
+
+      $("viewToggleBtn")?.addEventListener("click", (e) => {
+        const isList = $("catalog")?.classList.toggle("list-view");
+        e.target.textContent = isList ? "Grid View" : "List View";
+      });
+      $("clearBagBtn")?.addEventListener("click", () => { bag.clear(); updateCartUI(); });
+      $("sendOrderBtn")?.addEventListener("click", () => {
+        if (!bag.size) return showToast(currentLang === "en" ? "Add at least one item." : "முதலில் ஒரு பொருளை Bag-ல் சேர்க்கவும்.");
+        const orderItems = [...bag.values()];
+        const customerName = ($("fbName")?.value || "").trim();
+        saveLastOrder(customerName, orderItems);
+        window.open(waUrl(buildEnquiryText(orderItems.map((x, idx) => `${idx + 1}. ${x.title} - ${x.qty} ${x.unit}`), customerName)), "_blank", "noopener");
+      });
+      $("feedbackForm")?.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const name = ($("fbName")?.value || "").trim();
+        const phone = ($("fbPhone")?.value || "").trim();
+        const refNow = (($("fbRef")?.value || activeRef) || "").trim();
+        if (refNow) localStorage.setItem("so_ref", refNow);
+        const type = $("fbType")?.value || "Enquiry";
+        const msg = ($("fbMsg")?.value || "").trim();
+        if (name) saveLastOrder(name, getLastOrder()?.items || []);
+        window.open(waUrl(buildEnquiryText([`Type: ${type}`, `Name: ${name}`, phone ? `Phone: ${phone}` : "", refNow ? `Ref: ${refNow}` : "", `1. ${msg}`].filter(Boolean), name)), "_blank", "noopener");
+      });
+      $("searchInput")?.addEventListener("input", renderCatalog);
+      $("catFilter")?.addEventListener("change", renderCatalog);
+
+      applyLang();
+    })();
   </script>
-
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Tamil:wght@400;600;700;800&family=Poppins:wght@500;600;700;800&display=swap" rel="stylesheet" />
-
-  <style>
-    :root, [data-theme="grains"] {
-      --primary: #3f6212;
-      --primary-dark: #1a2e05;
-      --gold: #eab308;
-      --gold-soft: #fef9c3;
-      --gold-text: #713f12;
-      --bg: #f7f6ee;
-      --surface: #fffef9;
-      --surface-2: #efede0;
-      --text: #1c2410;
-      --muted: #576145;
-      --border: #dcd9c4;
-      --shadow: 0 12px 28px rgba(26, 46, 5, 0.11);
-    }
-    [data-theme="light"] {
-      --primary: #14532d;
-      --primary-dark: #052e16;
-      --gold: #f59e0b;
-      --gold-soft: #fef3c7;
-      --gold-text: #78350f;
-      --bg: #f3f6f4;
-      --surface: #ffffff;
-      --surface-2: #ecf2ee;
-      --text: #132018;
-      --muted: #4f6357;
-      --border: #d7e2db;
-      --shadow: 0 12px 28px rgba(5, 46, 22, 0.10);
-    }
-    [data-theme="dark"] {
-      --primary: #22c55e;
-      --primary-dark: #07140d;
-      --gold: #fbbf24;
-      --gold-soft: #2e2408;
-      --gold-text: #fde68a;
-      --bg: #0a100d;
-      --surface: #131c17;
-      --surface-2: #1b2820;
-      --text: #edf5f0;
-      --muted: #9eb3a6;
-      --border: #26362d;
-      --shadow: 0 14px 32px rgba(0, 0, 0, 0.5);
-    }
-    [data-theme="warm"] {
-      --primary: #7c2d12;
-      --primary-dark: #431407;
-      --gold: #d97706;
-      --gold-soft: #fef3c7;
-      --gold-text: #78350f;
-      --bg: #f7efe2;
-      --surface: #fffaf2;
-      --surface-2: #f3e4cd;
-      --text: #341f12;
-      --muted: #6c503c;
-      --border: #e4d1b8;
-      --shadow: 0 12px 28px rgba(67, 20, 7, 0.12);
-    }
-    [data-theme="royal"] {
-      --primary: #065f46;
-      --primary-dark: #022c22;
-      --gold: #f59e0b;
-      --gold-soft: #fef3c7;
-      --gold-text: #78350f;
-      --bg: #f2f5f4;
-      --surface: #ffffff;
-      --surface-2: #e6efec;
-      --text: #0f241f;
-      --muted: #46615a;
-      --border: #cde0da;
-      --shadow: 0 14px 32px rgba(2, 44, 34, 0.14);
-    }
-
-    * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
-    body {
-      margin: 0;
-      font-family: 'Noto Sans Tamil', 'Poppins', system-ui, sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.55;
-      transition: background 0.25s, color 0.25s;
-    }
-
-    header.hero-header {
-      background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary) 62%, #15803d 100%);
-      color: #ffffff;
-      padding: 14px 16px 36px;
-      position: relative;
-      overflow: hidden;
-    }
-    header.hero-header::after {
-      content: "";
-      position: absolute;
-      right: -70px; top: -70px;
-      width: 260px; height: 260px;
-      border-radius: 50%;
-      background: radial-gradient(circle, rgba(250, 204, 21, 0.24), transparent 70%);
-      pointer-events: none;
-    }
-    .topbar {
-      max-width: 1160px; margin: 0 auto;
-      display: flex; flex-wrap: wrap; gap: 8px;
-      justify-content: space-between; align-items: center;
-      position: relative; z-index: 2;
-    }
-    .brand-logo { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 1.12rem; flex-wrap: wrap; }
-    .trust-pill-logo {
-      background: linear-gradient(135deg, #fde047, #d97706);
-      color: #1c1917; font-weight: 800; font-size: 0.78rem;
-      padding: 5px 11px; border-radius: 999px; white-space: nowrap;
-    }
-    .nav-pills { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
-    .nav-pills a, .nav-pills select, .nav-pills button {
-      color: #fff; background: rgba(255,255,255,0.15);
-      border: 1px solid rgba(255,255,255,0.28); border-radius: 999px;
-      padding: 6px 11px; font-size: 0.8rem; font-weight: 600;
-      text-decoration: none; cursor: pointer; font-family: inherit;
-    }
-    .nav-pills button.lang-active {
-      background: var(--gold); color: #1c1917; border-color: var(--gold); font-weight: 800;
-    }
-    .nav-pills select option { color: #111; background: #fff; }
-
-    .hero-inner { max-width: 1160px; margin: 20px auto 0; position: relative; z-index: 2; }
-    .badge-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
-    .gold-badge {
-      display: inline-flex; align-items: center; gap: 6px;
-      background: rgba(250, 204, 21, 0.22); border: 1px solid var(--gold);
-      color: #fef08a; padding: 5px 13px; border-radius: 999px; font-size: 0.82rem; font-weight: 700;
-    }
-    .status-pill {
-      display: inline-flex; align-items: center; gap: 6px;
-      background: rgba(34, 197, 94, 0.22); border: 1px solid #4ade80;
-      color: #dcfce7; padding: 5px 12px; border-radius: 999px; font-size: 0.8rem; font-weight: 600;
-    }
-    .hero-inner h1 { margin: 12px 0 8px; font-size: clamp(1.42rem, 3.2vw, 2.2rem); line-height: 1.25; }
-    .hero-inner p { margin: 0; color: #eef2e6; max-width: 72ch; }
-    .hero-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
-
-    .btn {
-      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
-      padding: 10px 15px; border-radius: 12px; font-weight: 700; font-size: 0.88rem;
-      text-decoration: none; border: 1px solid var(--border);
-      background: var(--surface); color: var(--text); cursor: pointer; font-family: inherit;
-    }
-    .btn.wa { background: #25d366; color: #fff; border: none; }
-    .btn.gold { background: var(--gold); color: #1c1917; border: none; }
-    .btn.primary { background: var(--primary); color: #fff; border: none; }
-
-    .container { max-width: 1160px; margin: -18px auto 0; padding: 0 16px 175px; position: relative; z-index: 3; }
-
-    .repeat-banner {
-      background: var(--surface); border: 1px solid var(--gold);
-      border-left: 6px solid var(--gold); border-radius: 16px;
-      padding: 14px 16px; box-shadow: var(--shadow); margin-bottom: 16px;
-      display: none; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px;
-    }
-    .repeat-items { font-size: 0.84rem; color: var(--muted); margin-top: 4px; }
-
-    .stats-strip {
-      display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-      gap: 10px; margin-bottom: 20px;
-    }
-    .stat-card {
-      background: var(--surface); border: 1px solid var(--border);
-      border-radius: 16px; padding: 14px; box-shadow: var(--shadow);
-    }
-    .stat-num { font-size: 1.12rem; font-weight: 800; color: var(--gold); }
-    .stat-lbl { font-size: 0.82rem; color: var(--muted); }
-
-    .market-banner {
-      background: var(--surface); border: 1px solid var(--border);
-      border-left: 5px solid var(--gold); border-radius: 16px;
-      padding: 16px; box-shadow: var(--shadow); margin-bottom: 16px;
-      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px;
-    }
-
-    .tag-cloud { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 16px; }
-    .tag-chip {
-      border: 1px solid var(--border); background: var(--surface); color: var(--text);
-      border-radius: 999px; padding: 6px 11px; font-size: 0.78rem; font-weight: 700; cursor: pointer;
-    }
-    .tag-chip.active { background: var(--primary); color: #fff; border-color: var(--primary); }
-
-    h2.sec-title { margin: 24px 0 12px; font-size: 1.2rem; }
-    .controls { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; align-items: center; }
-    .controls input, .controls select {
-      padding: 10px 12px; border-radius: 12px;
-      border: 1px solid var(--border); background: var(--surface); color: var(--text); font-family: inherit;
-    }
-
-    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(225px, 1fr)); gap: 14px; }
-    .grid.list-view { grid-template-columns: 1fr; }
-    .card {
-      background: var(--surface); border: 1px solid var(--border);
-      border-radius: 16px; padding: 12px; display: flex; flex-direction: column; gap: 8px;
-      box-shadow: var(--shadow);
-    }
-    .grid.list-view .card { flex-direction: row; align-items: center; flex-wrap: wrap; }
-    .card img {
-      width: 100%; height: 156px; object-fit: cover;
-      border-radius: 12px; background: var(--surface-2); cursor: zoom-in;
-    }
-    .grid.list-view .card img { width: 92px; height: 92px; }
-    .card-body { display: flex; flex-direction: column; gap: 6px; flex: 1; min-width: 180px; }
-    .cat-tag {
-      align-self: flex-start; background: var(--gold-soft); color: var(--gold-text);
-      padding: 2px 9px; border-radius: 999px; font-size: 0.74rem; font-weight: 700;
-    }
-    .muted { color: var(--muted); font-size: 0.84rem; }
-    .row { display: flex; gap: 6px; }
-    .row input, .row select {
-      width: 50%; padding: 8px; border-radius: 10px;
-      border: 1px solid var(--border); background: var(--surface-2); color: var(--text); font-family: inherit;
-    }
-
-    .loc-card {
-      background: var(--surface); border: 1px solid var(--border); border-radius: 18px;
-      padding: 18px; box-shadow: var(--shadow);
-      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 14px;
-    }
-    .two-col { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 16px; }
-    .form-box form { display: grid; gap: 10px; }
-    .form-box input, .form-box select, .form-box textarea {
-      width: 100%; padding: 10px 12px; border-radius: 12px;
-      border: 1px solid var(--border); background: var(--surface-2); color: var(--text); font-family: inherit;
-    }
-    details {
-      background: var(--surface); border: 1px solid var(--border);
-      border-radius: 14px; padding: 12px 14px; margin-bottom: 10px;
-    }
-
-    .cart-bar {
-      position: fixed; left: 0; right: 0; bottom: 0;
-      background: var(--surface); border-top: 1px solid var(--border);
-      padding: 10px 16px; display: flex; justify-content: space-between; align-items: center; gap: 10px;
-      z-index: 70;
-    }
-    .wa-float {
-      position: fixed; left: 14px; bottom: 76px;
-      background: #25d366; color: #fff; padding: 10px 14px; border-radius: 999px;
-      text-decoration: none; font-weight: 800; font-size: 0.85rem;
-      box-shadow: 0 8px 20px rgba(0,0,0,0.25); z-index: 80;
-    }
-    .assistant-fab {
-      position: fixed; right: 14px; bottom: 76px;
-      background: var(--primary-dark); color: #fde047; border: 1px solid var(--gold);
-      padding: 10px 14px; border-radius: 999px; font-weight: 800; font-size: 0.85rem;
-      box-shadow: 0 8px 20px rgba(0,0,0,0.28); cursor: pointer; z-index: 85; font-family: inherit;
-    }
-    .assistant-panel {
-      position: fixed; right: 14px; bottom: 132px; width: min(350px, calc(100vw - 28px));
-      background: var(--surface); border: 1px solid var(--border); border-radius: 18px;
-      box-shadow: 0 18px 40px rgba(0,0,0,0.35); display: none; flex-direction: column;
-      overflow: hidden; z-index: 95;
-    }
-    .assistant-head {
-      background: var(--primary-dark); color: #fff; padding: 12px 14px;
-      display: flex; justify-content: space-between; align-items: center; font-weight: 700;
-    }
-    .assistant-body { padding: 12px; display: grid; gap: 8px; max-height: 290px; overflow-y: auto; }
-    .msg-bot { background: var(--surface-2); padding: 9px 11px; border-radius: 12px; font-size: 0.86rem; }
-    .quick-chips { display: flex; flex-wrap: wrap; gap: 6px; }
-    .quick-chips button {
-      font-size: 0.78rem; padding: 5px 9px; border-radius: 999px;
-      border: 1px solid var(--border); background: var(--surface); color: var(--text); cursor: pointer;
-    }
-
-    .toast {
-      position: fixed; left: 50%; bottom: 138px; transform: translateX(-50%);
-      background: var(--primary-dark); color: #fff; padding: 8px 16px; border-radius: 999px;
-      font-size: 0.85rem; display: none; z-index: 100;
-    }
-    .modal-bg {
-      position: fixed; inset: 0; background: rgba(0,0,0,0.72);
-      display: none; place-items: center; padding: 16px; z-index: 110;
-    }
-    .modal-card {
-      background: var(--surface); color: var(--text); border-radius: 18px;
-      max-width: 520px; width: 100%; padding: 16px; display: grid; gap: 10px;
-      max-height: 88vh; overflow-y: auto;
-    }
-    .modal-card img { width: 100%; max-height: 290px; object-fit: cover; border-radius: 12px; }
-    table.rate-tbl { width: 100%; border-collapse: collapse; font-size: 0.86rem; }
-    table.rate-tbl th, table.rate-tbl td { border-bottom: 1px solid var(--border); padding: 8px 6px; text-align: left; }
-  </style>
-</head>
-<body>
-  <header class="hero-header">
-    <div class="topbar">
-      <div class="brand-logo">
-        <span class="trust-pill-logo">25+ Years Trust</span>
-        <span>SankarOrganic</span>
-      </div>
-      <nav class="nav-pills">
-        <a id="navCatalog" href="#catalog-sec">பொருட்கள்</a>
-        <a id="navLoc" href="#location-sec">லொகேஷன்</a>
-        <a id="navFb" href="#feedback-sec">ஃபீட்பேக்</a>
-        <button id="langTaBtn" class="lang-active" type="button" onclick="setLang('ta')">தமிழ்</button>
-        <button id="langEnBtn" type="button" onclick="setLang('en')">English</button>
-        <select id="themeSelect" aria-label="Theme">
-          <option value="grains">Food Grains (New)</option>
-          <option value="royal">Royal Gold Mill (New)</option>
-          <option value="light">Organic Light</option>
-          <option value="dark">Dark Mode</option>
-          <option value="warm">Oil Mill Warm</option>
-        </select>
-      </nav>
-    </div>
-
-    <div class="hero-inner">
-      <div class="badge-row">
-        <span id="trustBadge" class="gold-badge">★ 25+ Years Trust • Keeranur</span>
-        <span id="storeStatus" class="status-pill">● Checking Hours...</span>
-        <span id="refBanner" class="gold-badge" style="display:none;"></span>
-      </div>
-      <h1 id="heroTitle">SankarOrganic — சங்கர் ஆர்கானிக் & Shankar Food Grains Shop</h1>
-      <p id="heroDesc">கீரனூர் • Food Grains Tamil Nadu & India • Health Shop • Rice, Urad, Toor, Coconut Oil, Gingelly Oil, Sesame Oil & Sunflower Oil.</p>
-      <div class="hero-actions">
-        <a id="heroWa" class="btn wa" href="#" target="_blank" rel="noopener">WhatsApp Enquiry</a>
-        <button id="openMarketBtn" class="btn gold" type="button">📊 இன்றைய மார்க்கெட் கமிட்டி விலை</button>
-        <a class="btn" href="tel:919842476707">Call 9842476707</a>
-        <button id="shareBtn" class="btn" type="button">Share Link</button>
-      </div>
-    </div>
-  </header>
-
-  <main class="container">
-    <section id="repeatBanner" class="repeat-banner" aria-live="polite">
-      <div>
-        <strong id="repeatGreeting"></strong>
-        <div id="repeatItemsText" class="repeat-items"></div>
-      </div>
-      <div style="display:flex;flex-wrap:wrap;gap:8px;">
-        <button id="repeatSameBtn" class="btn primary" type="button" onclick="repeatLastOrder()">அதே ஆர்டர் வேணும்</button>
-        <button id="repeatNewBtn" class="btn gold" type="button" onclick="startFreshOrder()">புதுசா ஆர்டர் பண்றேன்</button>
-        <button id="repeatClearBtn" class="btn" type="button" onclick="clearCustomerMemory()">Clear</button>
-      </div>
-    </section>
-
-    <section class="stats-strip">
-      <div class="stat-card"><div class="stat-num">25+ Years</div><div id="stat1" class="stat-lbl">பாரம்பரிய நம்பிக்கை</div></div>
-      <div class="stat-card"><div class="stat-num">Health Shop</div><div id="stat2" class="stat-lbl">Grains & Oils</div></div>
-      <div class="stat-card"><div class="stat-num">TA / EN</div><div id="stat3" class="stat-lbl">தமிழ் / English
