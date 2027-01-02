@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>SankarOrganic — Shankar Food Grains Shop, Oil & Flour Mill | கீரனூர்</title>
   <meta name="description" content="SankarOrganic — Shankar Food Grains Shop, Oil and Flour Mill, Keeranur. 25+ years trust, cold-pressed oils, grains & flour." />
-<meta name="description" content="..." />
- <meta name="google-site-verification" content="hSb9mIfMCSUqrKGQdPEUIaEkxUIU0P07Llij6Jh5Thg" />
+  <meta name="google-site-verification" content="HS6vkIFMCSUqrK0QdPEU1AEkWU1O0P07L1iy6JhSThg" />
+
   <meta property="og:title" content="SankarOrganic — Food Grains, Oil & Flour Mill" />
   <meta property="og:description" content="25+ years trust in Keeranur. Grains, black urad, copra & mill-fresh oils." />
   <meta property="og:type" content="website" />
@@ -151,6 +151,9 @@
       padding: 6px 11px; font-size: 0.8rem; font-weight: 600;
       text-decoration: none; cursor: pointer; font-family: inherit;
     }
+    .nav-pills button.lang-active {
+      background: var(--gold); color: #1c1917; border-color: var(--gold); font-weight: 800;
+    }
     .nav-pills select option { color: #111; background: #fff; }
 
     .hero-inner { max-width: 1160px; margin: 20px auto 0; position: relative; z-index: 2; }
@@ -180,6 +183,14 @@
     .btn.primary { background: var(--primary); color: #fff; border: none; }
 
     .container { max-width: 1160px; margin: -18px auto 0; padding: 0 16px 175px; position: relative; z-index: 3; }
+
+    .repeat-banner {
+      background: var(--surface); border: 1px solid var(--gold);
+      border-left: 6px solid var(--gold); border-radius: 16px;
+      padding: 14px 16px; box-shadow: var(--shadow); margin-bottom: 16px;
+      display: none; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px;
+    }
+    .repeat-items { font-size: 0.84rem; color: var(--muted); margin-top: 4px; }
 
     .stats-strip {
       display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
@@ -247,7 +258,6 @@
       border-radius: 14px; padding: 12px 14px; margin-bottom: 10px;
     }
 
-    /* Non-overlapping Bottom Bar + Floating Assistant & WhatsApp */
     .cart-bar {
       position: fixed; left: 0; right: 0; bottom: 0;
       background: var(--surface); border-top: 1px solid var(--border);
@@ -308,9 +318,11 @@
     <div class="topbar">
       <div class="brand-logo"><span class="logo-emblem">SO</span><span>SankarOrganic</span></div>
       <nav class="nav-pills">
-        <a href="#catalog-sec">பொருட்கள்</a>
-        <a href="#location-sec">லொகேஷன்</a>
-        <a href="#feedback-sec">ஃபீட்பேக்</a>
+        <a id="navCatalog" href="#catalog-sec">பொருட்கள்</a>
+        <a id="navLoc" href="#location-sec">லொகேஷன்</a>
+        <a id="navFb" href="#feedback-sec">ஃபீட்பேக்</a>
+        <button id="langTaBtn" class="lang-active" type="button" onclick="setLang('ta')">தமிழ்</button>
+        <button id="langEnBtn" type="button" onclick="setLang('en')">English</button>
         <select id="themeSelect" aria-label="Theme">
           <option value="grains">Food Grains (New)</option>
           <option value="royal">Royal Gold Mill (New)</option>
@@ -323,12 +335,12 @@
 
     <div class="hero-inner">
       <div class="badge-row">
-        <span class="gold-badge">★ 25+ Years Trust • Keeranur</span>
+        <span id="trustBadge" class="gold-badge">★ 25+ Years Trust • Keeranur</span>
         <span id="storeStatus" class="status-pill">● Checking Hours...</span>
         <span id="refBanner" class="gold-badge" style="display:none;"></span>
       </div>
-      <h1>Shankar Food Grains Shop, Oil & Flour Mill</h1>
-      <p>கீரனூர் • சுத்தமான தானியங்கள், மரச்செக்கு எண்ணெய் மற்றும் மாவு வகைகள். தீம் மாற்றலாம், அசிஸ்டன்ட் கேட்கலாம், மார்க்கெட் கமிட்டி வழிகாட்டி பார்க்கலாம்.</p>
+      <h1 id="heroTitle">Shankar Food Grains Shop, Oil & Flour Mill</h1>
+      <p id="heroDesc">கீரனூர் • சுத்தமான தானியங்கள், மரச்செக்கு எண்ணெய் மற்றும் மாவு வகைகள். தமிழ் / English மாற்றலாம், அசிஸ்டன்ட் கேட்கலாம், மார்க்கெட் கமிட்டி வழிகாட்டி பார்க்கலாம்.</p>
       <div class="hero-actions">
         <a id="heroWa" class="btn wa" href="#" target="_blank" rel="noopener">WhatsApp Enquiry</a>
         <button id="openMarketBtn" class="btn gold" type="button">📊 இன்றைய மார்க்கெட் கமிட்டி விலை</button>
@@ -339,25 +351,37 @@
   </header>
 
   <main class="container">
+    <section id="repeatBanner" class="repeat-banner" aria-live="polite">
+      <div>
+        <strong id="repeatGreeting"></strong>
+        <div id="repeatItemsText" class="repeat-items"></div>
+      </div>
+      <div style="display:flex;flex-wrap:wrap;gap:8px;">
+        <button id="repeatSameBtn" class="btn primary" type="button" onclick="repeatLastOrder()">அதே ஆர்டர் வேணும்</button>
+        <button id="repeatNewBtn" class="btn gold" type="button" onclick="startFreshOrder()">புதுசா ஆர்டர் பண்றேன்</button>
+        <button id="repeatClearBtn" class="btn" type="button" onclick="clearCustomerMemory()">Clear</button>
+      </div>
+    </section>
+
     <section class="stats-strip">
-      <div class="stat-card"><div class="stat-num">25+ Years</div><div class="stat-lbl">பாரம்பரிய நம்பிக்கை</div></div>
-      <div class="stat-card"><div class="stat-num">5 Themes</div><div class="stat-lbl">Food Grains & Royal</div></div>
-      <div class="stat-card"><div class="stat-num">May I Help You</div><div class="stat-lbl">Assistant Widget</div></div>
-      <div class="stat-card"><div class="stat-num">9842476707</div><div class="stat-lbl">நேரடி WhatsApp</div></div>
+      <div class="stat-card"><div class="stat-num">25+ Years</div><div id="stat1" class="stat-lbl">பாரம்பரிய நம்பிக்கை</div></div>
+      <div class="stat-card"><div class="stat-num">5 Themes</div><div id="stat2" class="stat-lbl">Food Grains & Royal</div></div>
+      <div class="stat-card"><div class="stat-num">TA / EN</div><div id="stat3" class="stat-lbl">Bilingual Store</div></div>
+      <div class="stat-card"><div class="stat-num">9842476707</div><div id="stat4" class="stat-lbl">நேரடி WhatsApp</div></div>
     </section>
 
     <section class="market-banner">
       <div>
-        <strong>🏛️ Market Committee & Procurement Price Guide (TN / India)</strong>
-        <div class="muted">தேங்காய் (Copra), எள்ளு, உளுந்து, பயறு வகைகளின் அன்றைய சந்தை நிலவரத்தை eNAM / Agmarknet வழியாகச் சரிபார்த்து WhatsApp-ல் உறுதி செய்யலாம்.</div>
+        <strong id="mktTitle">🏛️ Market Committee & Procurement Price Guide (TN / India)</strong>
+        <div id="mktDesc" class="muted">தேங்காய் (Copra), எள்ளு, உளுந்து, பயறு வகைகளின் அன்றைய சந்தை நிலவரத்தை eNAM / Agmarknet வழியாகச் சரிபார்த்து WhatsApp-ல் உறுதி செய்யலாம்.</div>
       </div>
-      <button type="button" class="btn primary" onclick="openMarketModal()">Rate Guide திறக்க</button>
+      <button id="mktOpenBtn" type="button" class="btn primary" onclick="openMarketModal()">Rate Guide திறக்க</button>
     </section>
 
     <section id="catalog-sec">
-      <h2 class="sec-title">பொருட்கள் பட்டியல் (1.jpg – 24.jpg)</h2>
+      <h2 id="catSecTitle" class="sec-title">பொருட்கள் பட்டியல் (1.jpg – 24.jpg)</h2>
       <div class="controls">
-        <input id="searchInput" type="search" placeholder="தேடுங்கள் (எ.கா. 1, 15, grains)..." style="flex:1;min-width:190px;" />
+        <input id="searchInput" type="search" placeholder="தேடுங்கள் (எ.கா. உளுந்து, நல்லெண்ணெய், ragi)..." style="flex:1;min-width:190px;" />
         <select id="catFilter" aria-label="Category">
           <option value="all">அனைத்தும் (24)</option>
           <option value="grains">தானியங்கள் (1–10)</option>
@@ -370,15 +394,15 @@
     </section>
 
     <section id="location-sec">
-      <h2 class="sec-title">லொகேஷன் & Google Maps</h2>
+      <h2 id="locSecTitle" class="sec-title">லொகேஷன் & Google Maps</h2>
       <div class="loc-card">
         <div>
           <strong>📍 Shankar Food Grains Shop, Oil & Flour Mill</strong>
-          <div class="muted">கீரனூர், புதுக்கோட்டை மாவட்டம் • காலை 9:00 – இரவு 9:00</div>
+          <div id="locSub" class="muted">கீரனூர், புதுக்கோட்டை மாவட்டம் • காலை 9:00 – இரவு 9:00</div>
         </div>
         <div style="display:flex;flex-wrap:wrap;gap:8px;">
-          <a class="btn primary" href="https://maps.app.goo.gl/Mn7qHm88b4GYo8FJ8" target="_blank" rel="noopener">Open in Google Maps</a>
-          <a class="btn" href="https://maps.app.goo.gl/Mn7qHm88b4GYo8FJ8" target="_blank" rel="noopener">Get Directions</a>
+          <a id="mapsOpenBtn" class="btn primary" href="https://maps.app.goo.gl/Mn7qHm88b4GYo8FJ8" target="_blank" rel="noopener">Open in Google Maps</a>
+          <a id="mapsDirBtn" class="btn" href="https://maps.app.goo.gl/Mn7qHm88b4GYo8FJ8" target="_blank" rel="noopener">Get Directions</a>
         </div>
       </div>
     </section>
@@ -386,7 +410,7 @@
     <section id="feedback-sec" style="margin-top:26px;">
       <div class="two-col">
         <div class="card form-box" style="padding:18px;">
-          <h2 style="margin:0 0 8px;">Customer Feedback & Rate Enquiry</h2>
+          <h2 id="fbTitle" style="margin:0 0 8px;">Customer Feedback & Rate Enquiry</h2>
           <form id="feedbackForm">
             <input id="fbName" type="text" placeholder="உங்கள் பெயர்" required />
             <input id="fbPhone" type="tel" placeholder="மொபைல் எண் (Optional)" />
@@ -397,19 +421,19 @@
               <option value="Customer Feedback">Customer Feedback / கருத்து</option>
             </select>
             <textarea id="fbMsg" rows="3" placeholder="உங்கள் ஆர்டர் / கருத்து விவரம்" required></textarea>
-            <button class="btn primary" type="submit">Send on WhatsApp</button>
+            <button id="fbSubmitBtn" class="btn primary" type="submit">Send on WhatsApp</button>
           </form>
         </div>
 
         <div>
           <h2 class="sec-title" style="margin-top:0;">FAQ</h2>
           <details open>
-            <summary><strong>விலை எப்படி உறுதி செய்யப்படும்?</strong></summary>
-            <p class="muted">சந்தை நிலவரப்படி அன்றைய விலை WhatsApp-ல் உறுதி செய்யப்படும்.</p>
+            <summary><strong id="faq1Q">விலை எப்படி உறுதி செய்யப்படும்?</strong></summary>
+            <p id="faq1A" class="muted">சந்தை நிலவரப்படி அன்றைய விலை WhatsApp-ல் உறுதி செய்யப்படும்.</p>
           </details>
           <details>
-            <summary><strong>Food Grains தீம் எங்கே இருக்கும்?</strong></summary>
-            <p class="muted">மேலே உள்ள Theme dropdown-ல் Food Grains (New) மற்றும் Royal Gold Mill (New) தேர்வு செய்யலாம்.</p>
+            <summary><strong id="faq2Q">தமிழ் / English எப்படி மாற்றுவது?</strong></summary>
+            <p id="faq2A" class="muted">மேலே உள்ள தமிழ் / English பட்டனைத் தட்டி உடனே மொழி மாற்றலாம்.</p>
           </details>
         </div>
       </div>
@@ -417,10 +441,10 @@
   </main>
 
   <div class="cart-bar">
-    <strong id="cartSummary">Bag: 0 items</strong>
+    <strong id="cartSummary">Bag: 0 பொருட்கள்</strong>
     <div style="display:flex;gap:8px;">
-      <button id="clearBagBtn" class="btn" type="button" style="display:none;">Clear</button>
-      <button id="sendOrderBtn" class="btn primary" type="button">Order on WhatsApp</button>
+      <button id="clearBagBtn" class="btn" type="button" style="display:none;">நீக்கு</button>
+      <button id="sendOrderBtn" class="btn primary" type="button">WhatsApp ஆர்டர்</button>
     </div>
   </div>
 
@@ -435,10 +459,10 @@
     <div class="assistant-body">
       <div id="assistantReply" class="msg-bot">வணக்கம்! பொருட்கள், மார்க்கெட் விலை, லொகேஷன் அல்லது ஆர்டர் குறித்து கீழே தட்டிக் கேளுங்கள்.</div>
       <div class="quick-chips">
-        <button type="button" onclick="askBot('rate')">மார்க்கெட் விலை</button>
-        <button type="button" onclick="askBot('map')">Google Maps</button>
-        <button type="button" onclick="askBot('theme')">தீம் மாற்றுவது</button>
-        <button type="button" onclick="askBot('wa')">WhatsApp ஆர்டர்</button>
+        <button id="chipRate" type="button" onclick="askBot('rate')">மார்க்கெட் விலை</button>
+        <button id="chipMap" type="button" onclick="askBot('map')">Google Maps</button>
+        <button id="chipLang" type="button" onclick="askBot('lang')">தமிழ் / English</button>
+        <button id="chipWa" type="button" onclick="askBot('wa')">WhatsApp ஆர்டர்</button>
       </div>
     </div>
   </div>
@@ -451,18 +475,18 @@
       <strong id="modalTitle" style="font-size:1.1rem;"></strong>
       <div id="modalDesc" class="muted"></div>
       <div style="display:flex;gap:8px;justify-content:flex-end;">
-        <button class="btn" type="button" onclick="document.getElementById('previewModal').style.display='none'">Close</button>
-        <a id="modalWa" class="btn wa" href="#" target="_blank" rel="noopener">Ask Rate on WhatsApp</a>
+        <button id="modalCloseBtn" class="btn" type="button" onclick="document.getElementById('previewModal').style.display='none'">மூடு</button>
+        <a id="modalWa" class="btn wa" href="#" target="_blank" rel="noopener">WhatsApp-ல் விலை கேட்க</a>
       </div>
     </div>
   </div>
 
   <div id="marketModal" class="modal-bg" onclick="if(event.target===this)this.style.display='none'">
     <div class="modal-card">
-      <strong style="font-size:1.12rem;">🏛️ Market Committee Rate Guide (TN / India)</strong>
-      <div class="muted">Static GitHub Pages-ல் நேரடி அரசு API இணைக்கப்படாததால், கீழே உள்ள குறிப்பு விவரம் மற்றும் அதிகாரப்பூர்வ தளங்கள் மூலம் அன்றைய விலையைச் சரிபார்க்கவும்.</div>
+      <strong id="mktModalTitle" style="font-size:1.12rem;">🏛️ Market Committee Rate Guide (TN / India)</strong>
+      <div id="mktModalDesc" class="muted">Static GitHub Pages-ல் நேரடி அரசு API இணைக்கப்படாததால், கீழே உள்ள குறிப்பு விவரம் மற்றும் அதிகாரப்பூர்வ தளங்கள் மூலம் அன்றைய விலையைச் சரிபார்க்கவும்.</div>
       <table class="rate-tbl">
-        <thead><tr><th>பொருள்</th><th>அலகு</th><th>சரிபார்ப்பு</th></tr></thead>
+        <thead><tr><th id="thItem">பொருள்</th><th id="thUnit">அலகு</th><th id="thCheck">சரிபார்ப்பு</th></tr></thead>
         <tbody>
           <tr><td>தேங்காய் / கொப்பரை (Copra)</td><td>kg / Quintal</td><td>eNAM / TN Coop</td></tr>
           <tr><td>எள்ளு (Sesame)</td><td>kg / Quintal</td><td>Agmarknet</td></tr>
@@ -475,7 +499,7 @@
         <a class="btn" href="https://agmarknet.gov.in/" target="_blank" rel="noopener">Agmarknet</a>
         <a id="marketWaLink" class="btn wa" href="#" target="_blank" rel="noopener">WhatsApp-ல் விலை கேட்க</a>
       </div>
-      <button class="btn" type="button" onclick="document.getElementById('marketModal').style.display='none'">Close</button>
+      <button id="mktCloseBtn" class="btn" type="button" onclick="document.getElementById('marketModal').style.display='none'">மூடு</button>
     </div>
   </div>
 
@@ -484,16 +508,231 @@
     const MAPS_URL = "https://maps.app.goo.gl/Mn7qHm88b4GYo8FJ8";
     const waUrl = (txt) => `https://wa.me/${WA_PHONE}?text=${encodeURIComponent(txt)}`;
 
-    (function updateStoreStatus() {
-      const hr = new Date().getHours();
-      const open = hr >= 9 && hr < 21;
-      document.getElementById("storeStatus").textContent = open ? "● Open Now (9 AM – 9 PM)" : "● Closed • WhatsApp Orders Open";
-    })();
-
     const params = new URLSearchParams(window.location.search);
     const urlRef = (params.get("ref") || "").trim();
     if (urlRef) localStorage.setItem("so_ref", urlRef);
     const activeRef = (urlRef || localStorage.getItem("so_ref") || "").trim();
+
+    let currentLang = localStorage.getItem("so_lang") || "ta";
+
+    const i18n = {
+      ta: {
+        navCatalog: "பொருட்கள்", navLoc: "லொகேஷன்", navFb: "ஃபீட்பேக்",
+        trustBadge: "★ 25+ வருட நம்பிக்கை • கீரனூர்",
+        openMsg: "● திறந்துள்ளது (9 AM – 9 PM)", closedMsg: "● மூடப்பட்டுள்ளது • WhatsApp ஆர்டர் திறன்",
+        heroDesc: "கீரனூர் • சுத்தமான தானியங்கள், மரச்செக்கு எண்ணெய் மற்றும் மாவு வகைகள். தமிழ் / English மாற்றலாம், அசிஸ்டன்ட் கேட்கலாம், மார்க்கெட் கமிட்டி வழிகாட்டி பார்க்கலாம்.",
+        heroWa: "WhatsApp Enquiry", openMarketBtn: "📊 இன்றைய மார்க்கெட் கமிட்டி விலை", shareBtn: "லிங்க் பகிர்க",
+        stat1: "பாரம்பரிய நம்பிக்கை", stat2: "Food Grains & Royal", stat3: "தமிழ் / English", stat4: "நேரடி WhatsApp",
+        mktTitle: "🏛️ மார்க்கெட் கமிட்டி & கொள்முதல் விலை வழிகாட்டி (TN / India)",
+        mktDesc: "தேங்காய் (Copra), எள்ளு, உளுந்து, பயறு வகைகளின் அன்றைய சந்தை நிலவரத்தை eNAM / Agmarknet வழியாகச் சரிபார்த்து WhatsApp-ல் உறுதி செய்யலாம்.",
+        mktOpenBtn: "Rate Guide திறக்க",
+        catSecTitle: "பொருட்கள் பட்டியல் (1.jpg – 24.jpg)",
+        searchPh: "தேடுங்கள் (எ.கா. உளுந்து, நல்லெண்ணெய், ragi)...",
+        catAll: "அனைத்தும் (24)", catGrains: "தானியங்கள் (1–10)", catOils: "எண்ணெய் (11–18)", catFlour: "மாவு / இதரவை (19–24)",
+        rateNote: "அன்றைய சந்தை விலைப்படி", addToBag: "Bag-ல் சேர்",
+        locSecTitle: "லொகேஷன் & Google Maps", locSub: "கீரனூர், புதுக்கோட்டை மாவட்டம் • காலை 9:00 – இரவு 9:00",
+        mapsOpenBtn: "Google Maps-ல் திற", mapsDirBtn: "வழி பார்க்க",
+        fbTitle: "வாடிக்கையாளர் கருத்து & விலை விசாரிப்பு",
+        fbName: "உங்கள் பெயர்", fbPhone: "மொபைல் எண் (Optional)", fbRef: "Referral ID (Optional)", fbMsg: "உங்கள் ஆர்டர் / கருத்து விவரம்", fbSubmitBtn: "WhatsApp-ல் அனுப்பு",
+        faq1Q: "விலை எப்படி உறுதி செய்யப்படும்?", faq1A: "சந்தை நிலவரப்படி அன்றைய விலை WhatsApp-ல் உறுதி செய்யப்படும்.",
+        faq2Q: "தமிழ் / English எப்படி மாற்றுவது?", faq2A: "மேலே உள்ள தமிழ் / English பட்டனைத் தட்டி உடனே மொழி மாற்றலாம்.",
+        clearBag: "நீக்கு", sendOrder: "WhatsApp ஆர்டர்",
+        botGreeting: "வணக்கம்! பொருட்கள், மார்க்கெட் விலை, லொகேஷன் அல்லது ஆர்டர் குறித்து கீழே தட்டிக் கேளுங்கள்.",
+        chipRate: "மார்க்கெட் விலை", chipMap: "Google Maps", chipLang: "தமிழ் / English", chipWa: "WhatsApp ஆர்டர்",
+        thItem: "பொருள்", thUnit: "அலகு", thCheck: "சரிபார்ப்பு", closeBtn: "மூடு", modalWa: "WhatsApp-ல் விலை கேட்க",
+        repeatGreeting: (name) => `ஹாய் ${name || "வாடிக்கையாளர்"}, நீங்க ஏற்கனவே இது வாங்கி இருக்கீங்க. இது வேணுமா? இல்ல புதுசா ஆர்டர் பண்றீங்களா?`,
+        repeatSame: "அதே ஆர்டர் வேணும்", repeatNew: "புதுசா ஆர்டர் பண்றேன்",
+        catLabels: { grains: "தானியங்கள்", oils: "செக்கு எண்ணெய்", flour: "மாவு / அரவை" }
+      },
+      en: {
+        navCatalog: "Products", navLoc: "Location", navFb: "Feedback",
+        trustBadge: "★ 25+ Years Trust • Keeranur",
+        openMsg: "● Open Now (9 AM – 9 PM)", closedMsg: "● Closed • WhatsApp Orders Open",
+        heroDesc: "Keeranur • Pure grains, cold-pressed oils & fresh flour. Switch Tamil/English, ask the assistant, or check the market rate guide.",
+        heroWa: "WhatsApp Enquiry", openMarketBtn: "📊 Today's Market Committee Rate", shareBtn: "Share Link",
+        stat1: "Heritage Trust", stat2: "Food Grains & Royal", stat3: "Tamil / English", stat4: "Direct WhatsApp",
+        mktTitle: "🏛️ Market Committee & Procurement Price Guide (TN / India)",
+        mktDesc: "Check Copra, Sesame, Urad & Pulses reference via eNAM / Agmarknet and confirm today's rate on WhatsApp.",
+        mktOpenBtn: "Open Rate Guide",
+        catSecTitle: "Products Catalog (1.jpg – 24.jpg)",
+        searchPh: "Search (e.g. Urad, Sesame Oil, Ragi)...",
+        catAll: "All (24)", catGrains: "Grains (1–10)", catOils: "Oils (1–18)", catFlour: "Flour / Others (19–24)",
+        rateNote: "As per today's market rate", addToBag: "Add to Bag",
+        locSecTitle: "Location & Google Maps", locSub: "Keeranur, Pudukkottai District • 9:00 AM – 9:00 PM",
+        mapsOpenBtn: "Open in Google Maps", mapsDirBtn: "Get Directions",
+        fbTitle: "Customer Feedback & Rate Enquiry",
+        fbName: "Your Name", fbPhone: "Mobile Number (Optional)", fbRef: "Referral ID (Optional)", fbMsg: "Your order / feedback details", fbSubmitBtn: "Send on WhatsApp",
+        faq1Q: "How is the price confirmed?", faq1A: "Final rate is confirmed on WhatsApp based on the day's market price.",
+        faq2Q: "How to switch Tamil / English?", faq2A: "Tap the Tamil / English buttons in the top bar for instant switching.",
+        clearBag: "Clear", sendOrder: "Order on WhatsApp",
+        botGreeting: "Vanakkam! Ask about products, market rates, location, or orders below.",
+        chipRate: "Market Rate", chipMap: "Google Maps", chipLang: "Tamil / English", chipWa: "WhatsApp Order",
+        thItem: "Item", thUnit: "Unit", thCheck: "Verify", closeBtn: "Close", modalWa: "Ask Rate on WhatsApp",
+        repeatGreeting: (name) => `Hi ${name || "Customer"}, you have ordered this before. Want the same order or a new one?`,
+        repeatSame: "Same Order", repeatNew: "New Order",
+        catLabels: { grains: "Grains", oils: "Cold-Pressed Oils", flour: "Flour & Mill" }
+      }
+    };
+
+    const productNames = {
+      1: "கருப்பு உளுந்து (Black Urad)",
+      2: "வெள்ளை உளுந்து (White Urad)",
+      3: "பாசிப்பயறு (Green Gram)",
+      4: "தட்டைப்பயறு (Cowpea)",
+      5: "கொள்ளு (Horse Gram)",
+      6: "கடலை (Bengal Gram)",
+      7: "பச்சைப் பட்டாணி (Green Peas)",
+      8: "கேழ்வரகு (Ragi)",
+      9: "கம்பு (Pearl Millet)",
+      10: "கொப்பரைத் தேங்காய் (Copra)",
+      11: "நல்லெண்ணெய் (Sesame Oil)",
+      12: "கடலை எண்ணெய் (Groundnut Oil)",
+      13: "தேங்காய் எண்ணெய் (Coconut Oil)",
+      14: "விளக்கெண்ணெய் (Castor Oil)",
+      15: "இலுப்பை எண்ணெய் (Iluppai Oil)",
+      16: "வேப்பெண்ணெய் (Neem Oil)",
+      17: "கடுகு எண்ணெய் (Mustard Oil)",
+      18: "கலப்பு செக்கு எண்ணெய் (Cold-Pressed Blend)",
+      19: "கோதுமை மாவு (Wheat Flour)",
+      20: "ராகி மாவு (Ragi Flour)",
+      21: "அரிசி மாவு (Rice Flour)",
+      22: "சத்து மாவு (Health Mix Flour)",
+      23: "கடலை மாவு (Besan Flour)",
+      24: "மஞ்சள் / மிளகாய் தூள் (Spices Powder)"
+    };
+    const items = Array.from({ length: 24 }, (_, i) => {
+      const n = i + 1;
+      const cat = n <= 10 ? "grains" : n <= 18 ? "oils" : "flour";
+      return { id: n, title: productNames[n], cat, img: `${n}.jpg` };
+    });
+
+    const toastEl = document.getElementById("toast");
+    const showToast = (msg) => {
+      toastEl.textContent = msg; toastEl.style.display = "block";
+      clearTimeout(window.__t); window.__t = setTimeout(() => (toastEl.style.display = "none"), 2000);
+    };
+
+    function getLastOrder() {
+      try { return JSON.parse(localStorage.getItem("so_last_order") || "null"); } catch (_) { return null; }
+    }
+    function saveLastOrder(name, orderItems) {
+      const prev = getLastOrder();
+      const customerName = (name || (prev && prev.name) || "").trim();
+      localStorage.setItem("so_last_order", JSON.stringify({
+        name: customerName,
+        items: orderItems,
+        date: new Date().toISOString()
+      }));
+      renderRepeatBanner();
+    }
+    function clearCustomerMemory() {
+      localStorage.removeItem("so_last_order");
+      renderRepeatBanner();
+      showToast("Saved order cleared.");
+    }
+
+    function renderRepeatBanner() {
+      const last = getLastOrder();
+      const banner = document.getElementById("repeatBanner");
+      if (!last || !Array.isArray(last.items) || !last.items.length) {
+        banner.style.display = "none";
+        return;
+      }
+      const t = i18n[currentLang];
+      document.getElementById("repeatGreeting").textContent = t.repeatGreeting(last.name);
+      document.getElementById("repeatItemsText").textContent = last.items
+        .map((x, idx) => `${idx + 1}. ${x.title} - ${x.qty} ${x.unit}`)
+        .join(" | ");
+      document.getElementById("repeatSameBtn").textContent = t.repeatSame;
+      document.getElementById("repeatNewBtn").textContent = t.repeatNew;
+      banner.style.display = "flex";
+    }
+
+    window.repeatLastOrder = () => {
+      const last = getLastOrder();
+      if (!last || !last.items?.length) return;
+      bag.clear();
+      last.items.forEach((x) => bag.set(x.id, { ...x }));
+      updateCartUI();
+      const lines = last.items.map((x, idx) => `${idx + 1}. ${x.title} - ${x.qty} ${x.unit}`);
+      const greeting = last.name ? `வணக்கம் (${last.name}), ` : "வணக்கம், ";
+      const text = `${greeting}நான் வந்து சங்கர் ஆர்கானிக்கில் ஏற்கனவே வாங்கிய அதே ஜாமானை மீண்டும் ஆர்டர் செய்கிறேன். எனக்கு வந்து இந்த ஜாமா வேணும்.\n${lines.join("\n")}`;
+      window.open(waUrl(text), "_blank", "noopener");
+    };
+
+    window.startFreshOrder = () => {
+      bag.clear();
+      updateCartUI();
+      document.getElementById("catalog-sec").scrollIntoView({ behavior: "smooth" });
+      showToast(currentLang === "en" ? "Bag cleared for new order." : "புதிய ஆர்டருக்காக Bag காலி செய்யப்பட்டது.");
+    };
+
+    function buildEnquiryText(extraLines = [], customerName = "") {
+      const namePart = customerName ? ` (${customerName})` : "";
+      const header = `வணக்கம்${namePart}, நான் வந்து சங்கர் ஆர்கானிக்கில் ஜாமான் வாங்க விரும்புகிறேன். எனக்கு வந்து இந்த ஜாமா வேணும்.`;
+      const refPart = activeRef ? `\nRef: ${activeRef}` : "";
+      const body = extraLines.length ? `\n${extraLines.join("\n")}` : "";
+      return `${header}${refPart}${body}`;
+    }
+
+    function updateStoreStatus() {
+      const t = i18n[currentLang];
+      const hr = new Date().getHours();
+      const open = hr >= 9 && hr < 21;
+      document.getElementById("storeStatus").textContent = open ? t.openMsg : t.closedMsg;
+    }
+
+    function applyLang() {
+      const t = i18n[currentLang];
+      document.documentElement.lang = currentLang;
+      document.getElementById("langTaBtn").classList.toggle("lang-active", currentLang === "ta");
+      document.getElementById("langEnBtn").classList.toggle("lang-active", currentLang === "en");
+
+      ["navCatalog","navLoc","navFb","trustBadge","heroDesc","heroWa","openMarketBtn","shareBtn",
+       "stat1","stat2","stat3","stat4","mktTitle","mktDesc","mktOpenBtn","catSecTitle",
+       "locSecTitle","locSub","mapsOpenBtn","mapsDirBtn","fbTitle","fbSubmitBtn",
+       "faq1Q","faq1A","faq2Q","faq2A","clearBagBtn","sendOrderBtn","chipRate","chipMap","chipLang","chipWa",
+       "thItem","thUnit","thCheck","modalWa"].forEach((id) => {
+        const el = document.getElementById(id);
+        if (!el) return;
+        if (id === "clearBagBtn") el.textContent = t.clearBag;
+        else if (id === "sendOrderBtn") el.textContent = t.sendOrder;
+        else if (t[id]) el.textContent = t[id];
+      });
+      document.getElementById("modalCloseBtn").textContent = t.closeBtn;
+      document.getElementById("mktCloseBtn").textContent = t.closeBtn;
+      document.getElementById("searchInput").placeholder = t.searchPh;
+      document.getElementById("fbName").placeholder = t.fbName;
+      document.getElementById("fbPhone").placeholder = t.fbPhone;
+      document.getElementById("fbRef").placeholder = t.fbRef;
+      document.getElementById("fbMsg").placeholder = t.fbMsg;
+
+      const catFilter = document.getElementById("catFilter");
+      catFilter.options[0].text = t.catAll;
+      catFilter.options[1].text = t.catGrains;
+      catFilter.options[2].text = t.catOils;
+      catFilter.options[3].text = t.catFlour;
+
+      const last = getLastOrder();
+      document.getElementById("assistantReply").textContent = last?.name
+        ? `வணக்கம் ${last.name}! ${t.botGreeting}`
+        : t.botGreeting;
+      document.getElementById("heroWa").href = waUrl(buildEnquiryText([], last?.name || ""));
+      document.getElementById("floatWa").href = waUrl(buildEnquiryText([], last?.name || ""));
+      document.getElementById("marketWaLink").href = waUrl(buildEnquiryText(["1. கொப்பரைத் தேங்காய் (Copra) - விலை விசாரிப்பு", "2. நல்லெண்ணெய் (Sesame Oil) - விலை விசாரிப்பு"], last?.name || ""));
+
+      updateStoreStatus();
+      renderRepeatBanner();
+      renderCatalog();
+      updateCartUI();
+    }
+
+    function setLang(lang) {
+      currentLang = lang === "en" ? "en" : "ta";
+      localStorage.setItem("so_lang", currentLang);
+      applyLang();
+      showToast(currentLang === "en" ? "Language: English" : "மொழி: தமிழ்");
+    }
 
     const refInput = document.getElementById("fbRef");
     if (activeRef) {
@@ -503,18 +742,8 @@
       b.style.display = "inline-flex";
     }
 
-    const hello = activeRef
-      ? `Vanakkam SankarOrganic (Ref: ${activeRef}), please share today's market rate.`
-      : "Vanakkam SankarOrganic, please share today's market rate.";
-    document.getElementById("heroWa").href = waUrl(hello);
-    document.getElementById("floatWa").href = waUrl(hello);
-    document.getElementById("marketWaLink").href = waUrl("Vanakkam SankarOrganic, please share today's Copra, Sesame & Grains market rate.");
-
-    const toastEl = document.getElementById("toast");
-    const showToast = (msg) => {
-      toastEl.textContent = msg; toastEl.style.display = "block";
-      clearTimeout(window.__t); window.__t = setTimeout(() => (toastEl.style.display = "none"), 2000);
-    };
+    const savedOrder = getLastOrder();
+    if (savedOrder?.name) document.getElementById("fbName").value = savedOrder.name;
 
     const themeSelect = document.getElementById("themeSelect");
     const savedTheme = localStorage.getItem("so_theme") || "grains";
@@ -535,13 +764,14 @@
     function askBot(key) {
       const reply = document.getElementById("assistantReply");
       if (key === "rate") {
-        reply.innerHTML = 'மார்க்கெட் கமிட்டி வழிகாட்டியைத் திறக்க மேலே உள்ள <b>Rate Guide</b> பொத்தானை அழுத்தவும் அல்லது <a href="' + waUrl("Today's market rate enquiry") + '" target="_blank">WhatsApp</a>-ல் கேட்கவும்.';
+        reply.innerHTML = 'மார்க்கெட் கமிட்டி வழிகாட்டியைத் திறக்க <b>Rate Guide</b> அழுத்தவும் அல்லது <a href="' + waUrl(buildEnquiryText(["இன்றைய மார்க்கெட் விலை விசாரிப்பு"])) + '" target="_blank">WhatsApp</a>-ல் கேட்கவும்.';
       } else if (key === "map") {
         reply.innerHTML = 'கீரனூர் கடை லொகேஷன்: <a href="' + MAPS_URL + '" target="_blank" rel="noopener">Open in Google Maps</a>';
-      } else if (key === "theme") {
-        reply.textContent = 'மேலே உள்ள Theme dropdown-ல் Food Grains, Royal Gold Mill, Light, Dark Mode, Oil Mill Warm ஆகியவற்றில் மாற்றலாம்.';
+      } else if (key === "lang") {
+        setLang(currentLang === "ta" ? "en" : "ta");
+        reply.textContent = currentLang === "en" ? "Switched to English." : "தமிழுக்கு மாற்றப்பட்டது.";
       } else {
-        reply.innerHTML = 'பொருட்களை Bag-ல் சேர்த்து கீழே <b>Order on WhatsApp</b> அழுத்தவும் (<a href="' + waUrl(hello) + '" target="_blank">9842476707</a>).';
+        reply.innerHTML = 'Bag-ல் சேர்த்து கீழே <b>WhatsApp ஆர்டர்</b> அழுத்தவும் (<a href="' + waUrl(buildEnquiryText()) + '" target="_blank">9842476707</a>).';
       }
     }
 
@@ -557,39 +787,35 @@
       showToast("Link copied!");
     });
 
-    const catLabels = { grains: "தானியங்கள்", oils: "செக்கு எண்ணெய்", flour: "மாவு / அரவை" };
-    const items = Array.from({ length: 24 }, (_, i) => {
-      const n = i + 1;
-      const cat = n <= 10 ? "grains" : n <= 18 ? "oils" : "flour";
-      return { id: n, title: `Item #${n}`, cat, img: `${n}.jpg` };
-    });
     const bag = new Map();
     const catalogEl = document.getElementById("catalog");
 
     window.openPreview = (id) => {
       const it = items.find(x => x.id === id);
       if (!it) return;
+      const t = i18n[currentLang];
       document.getElementById("modalImg").src = it.img;
-      document.getElementById("modalTitle").textContent = `${it.title} (${catLabels[it.cat]})`;
-      document.getElementById("modalDesc").textContent = "அன்றைய சந்தை விலைப்படி • கீரனூர் கடை & மில்.";
-      document.getElementById("modalWa").href = waUrl(`Vanakkam SankarOrganic, rate for ${it.title}.`);
+      document.getElementById("modalTitle").textContent = `${it.title} (${t.catLabels[it.cat]})`;
+      document.getElementById("modalDesc").textContent = `${t.rateNote} • Keeranur`;
+      document.getElementById("modalWa").href = waUrl(buildEnquiryText([`1. ${it.title} - 1 kg`]));
       document.getElementById("previewModal").style.display = "grid";
     };
 
     function renderCatalog() {
+      const t = i18n[currentLang];
       const q = document.getElementById("searchInput").value.trim().toLowerCase();
       const cat = document.getElementById("catFilter").value;
       const list = items.filter(it =>
         (cat === "all" || it.cat === cat) &&
-        (!q || it.title.toLowerCase().includes(q) || String(it.id) === q || catLabels[it.cat].includes(q))
+        (!q || it.title.toLowerCase().includes(q) || String(it.id) === q || t.catLabels[it.cat].toLowerCase().includes(q))
       );
       catalogEl.innerHTML = list.map(it => `
         <article class="card">
           <img src="${it.img}" alt="${it.title}" loading="lazy" onclick="openPreview(${it.id})" onerror="this.style.display='none'" />
           <div class="card-body">
-            <span class="cat-tag">${catLabels[it.cat]}</span>
-            <strong>${it.title}</strong>
-            <span class="muted">அன்றைய சந்தை விலைப்படி</span>
+            <span class="cat-tag">${t.catLabels[it.cat]}</span>
+            <strong>${it.id}. ${it.title}</strong>
+            <span class="muted">${t.rateNote}</span>
             <div class="row">
               <input id="qty-${it.id}" type="number" min="1" value="1" />
               <select id="unit-${it.id}">
@@ -598,7 +824,7 @@
                 <option value="Bag (30kg)">Bag (30kg)</option>
               </select>
             </div>
-            <button class="btn primary" type="button" onclick="addToBag(${it.id})">Add to Bag</button>
+            <button class="btn primary" type="button" onclick="addToBag(${it.id})">${t.addToBag}</button>
           </div>
         </article>
       `).join("");
@@ -609,26 +835,35 @@
       e.target.textContent = isList ? "Grid View" : "List View";
     });
 
+    function updateCartUI() {
+      document.getElementById("cartSummary").textContent = currentLang === "en"
+        ? `Bag: ${bag.size} items`
+        : `Bag: ${bag.size} பொருட்கள்`;
+      document.getElementById("clearBagBtn").style.display = bag.size ? "inline-flex" : "none";
+    }
+
     window.addToBag = (id) => {
+      const it = items.find(x => x.id === id);
+      if (!it) return;
       const qty = Math.max(1, Number(document.getElementById(`qty-${id}`).value || 1));
       const unit = document.getElementById(`unit-${id}`).value;
-      bag.set(id, { title: `Item #${id}`, qty, unit });
-      document.getElementById("cartSummary").textContent = `Bag: ${bag.size} items`;
-      document.getElementById("clearBagBtn").style.display = "inline-flex";
-      showToast(`Added Item #${id}`);
+      bag.set(id, { id: it.id, title: it.title, qty, unit });
+      updateCartUI();
+      showToast(`Added: ${it.title} (${qty} ${unit})`);
     };
 
     document.getElementById("clearBagBtn").addEventListener("click", () => {
       bag.clear();
-      document.getElementById("cartSummary").textContent = "Bag: 0 items";
-      document.getElementById("clearBagBtn").style.display = "none";
+      updateCartUI();
     });
 
     document.getElementById("sendOrderBtn").addEventListener("click", () => {
-      if (!bag.size) return showToast("முதலில் ஒரு பொருளை Add செய்யவும்.");
-      const refNow = (refInput.value || activeRef || "").trim();
-      const lines = [...bag.values()].map(x => `- ${x.title}: ${x.qty} ${x.unit}`);
-      window.open(waUrl(`SankarOrganic Order\n${refNow ? `Ref: ${refNow}\n` : ""}${lines.join("\n")}`), "_blank", "noopener");
+      if (!bag.size) return showToast(currentLang === "en" ? "Add at least one item." : "முதலில் ஒரு பொருளை Bag-ல் சேர்க்கவும்.");
+      const orderItems = [...bag.values()];
+      const customerName = document.getElementById("fbName").value.trim();
+      saveLastOrder(customerName, orderItems);
+      const lines = orderItems.map((x, idx) => `${idx + 1}. ${x.title} - ${x.qty} ${x.unit}`);
+      window.open(waUrl(buildEnquiryText(lines, customerName)), "_blank", "noopener");
     });
 
     document.getElementById("feedbackForm").addEventListener("submit", (e) => {
@@ -639,13 +874,23 @@
       if (refNow) localStorage.setItem("so_ref", refNow);
       const type = document.getElementById("fbType").value;
       const msg = document.getElementById("fbMsg").value.trim();
-      const theme = document.documentElement.getAttribute("data-theme");
-      window.open(waUrl(`SankarOrganic ${type}\nName: ${name}\n${phone ? `Phone: ${phone}\n` : ""}${refNow ? `Ref: ${refNow}\n` : ""}Theme: ${theme}\nMsg: ${msg}`), "_blank", "noopener");
+      if (name) {
+        const prev = getLastOrder();
+        saveLastOrder(name, prev?.items || []);
+      }
+      const lines = [
+        `Type: ${type}`,
+        `Name: ${name}`,
+        phone ? `Phone: ${phone}` : "",
+        refNow ? `Ref: ${refNow}` : "",
+        `1. ${msg}`
+      ].filter(Boolean);
+      window.open(waUrl(buildEnquiryText(lines, name)), "_blank", "noopener");
     });
 
     document.getElementById("searchInput").addEventListener("input", renderCatalog);
     document.getElementById("catFilter").addEventListener("change", renderCatalog);
-    renderCatalog();
+    applyLang();
   </script>
 </body>
 </html>
